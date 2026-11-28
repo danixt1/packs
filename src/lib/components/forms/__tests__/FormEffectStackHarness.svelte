@@ -2,16 +2,18 @@
     import ContextHost from '$lib/components/ContextHost.svelte';
     import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
     import type { EffectFomAction } from '$lib/types/data/declarative';
-    import type { CtxBuilder } from '$lib/shared/getterCtx';
+    import type { GetterContextOptions } from '$lib/shared/getterCtx';
+    import GetterContextProvider from '../../GetterContextProvider.svelte';
+    import type { WorldEditor } from '$lib/shared/worldEditor';
     import FormEffect from '../FormEffect.svelte';
 
     interface Props {
         onAfterSubmit?: (effect: EffectFomAction) => void;
         initialValue?: EffectFomAction;
-        ctx?: CtxBuilder;
+        getterContextValue?: Omit<GetterContextOptions, 'editor'> & { editor?: WorldEditor };
     }
 
-    let { onAfterSubmit, initialValue, ctx }: Props = $props();
+    let { onAfterSubmit, initialValue, getterContextValue }: Props = $props();
     const stack = createContextStack();
     let value = $state<EffectFomAction>({ type: 'event', event: '' });
 
@@ -30,16 +32,17 @@
 </script>
 
 {#snippet renderEffect(frame: ContextFrame<EffectFomAction, EffectFomAction>)}
-    <FormEffect
-        bind:value={frame.draft}
-        {stack}
-        {ctx}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(effect) => {
-            onAfterSubmit?.(effect);
-            frame.resolve(effect);
-        }}
-    />
+    <GetterContextProvider value={getterContextValue as GetterContextOptions | undefined}>
+        <FormEffect
+            bind:value={frame.draft}
+            {stack}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(effect) => {
+                onAfterSubmit?.(effect);
+                frame.resolve(effect);
+            }}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 <button type="button" onclick={openEffect}>Open effect</button>

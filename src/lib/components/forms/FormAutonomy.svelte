@@ -7,7 +7,6 @@
     import ListVars from "../lists/ListVars.svelte";
     import ObjectTable from "../ObjectTable.svelte";
     import {type CharacterAutonomyGoal, type CharacterAutonomyRule } from "$lib/types/data/declarative";
-    import type { CtxBuilder } from "$lib/shared/getterCtx";
     import CopyPasteData from "./CopyPasteData.svelte";
 
     interface ActionInfo {
@@ -20,7 +19,6 @@
         value?: Record<string, any> | undefined;
         stack: ContextStack;
         actions?: ActionInfo[];
-        ctx:CtxBuilder
     }
 
     let {
@@ -28,8 +26,7 @@
         onAfterSubmit,
         value = $bindable({}),
         stack,
-        actions,
-        ctx
+        actions
     }: Props = $props();
     
     let memory = $state<Record<string,any>[]>([]);
@@ -113,9 +110,9 @@
             <InputText id='autonomy-goal-description' label='Description:' bind:value={frame.draft.description} autocomplete='off' />
             <InputNumber id='autonomy-goal-priority' label='Priority:' bind:value={frame.draft.priority}/>
             <h3>When:</h3>
-            <ListConditions {stack} bind:values={frame.draft.when}  {ctx}/>
+            <ListConditions {stack} bind:values={frame.draft.when}/>
             <h3>Stay Active If:</h3>
-            <ListConditions {stack} bind:values={frame.draft.stayActiveIf} {ctx} />
+            <ListConditions {stack} bind:values={frame.draft.stayActiveIf} />
         </div>
     </Form>
 {/snippet}
@@ -127,7 +124,7 @@
                 {title:'Action',value:'action-rule'}
             ]} />
             <h3>When:</h3>
-            <ListConditions {stack} bind:values={frame.draft.when} {ctx}/>
+            <ListConditions {stack} bind:values={frame.draft.when}/>
             {#if frame.draft.type === 'action-rule'}
                 <InputText id='autonomy-rule-action' label='Action:' bind:value={frame.draft.actionName} autocomplete='off' required suggestions={actions?.map(e =>e.name)}/>
                 {#if frame.draft.actionName && actions && !actions.some(e => e.name === frame.draft.actionName) }

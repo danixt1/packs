@@ -9,12 +9,13 @@
     import Popup from '$lib/components/Popup.svelte';
     import ListEffects from '$lib/components/lists/ListEffects.svelte';
     import ContextHost from '$lib/components/ContextHost.svelte';
+    import GetterContextProvider from '$lib/components/GetterContextProvider.svelte';
     import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
     import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
     import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
     import { showError, showSucess } from '$lib/notify';
     import type { ProcedureDeclaration } from '$lib/types/data/declarative';
-    import type { CtxBuilder } from '$lib/shared/getterCtx';
+    import type { GetterContextOptions } from '$lib/shared/getterCtx';
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let procedures = $state(editor.getProcedures());
@@ -24,7 +25,7 @@
         procedures = editor.getProcedures();
     }));
 
-    function procedureContext(parameters: ProcedureDeclaration['parameters'] = []): CtxBuilder {
+    function procedureContext(parameters: ProcedureDeclaration['parameters'] = []): GetterContextOptions {
         return {
             editor,
             allowedGetters: ['self', 'target', 'runtime', 'temp', 'world', 'parameter'],
@@ -115,6 +116,7 @@
 
 {#snippet renderProcedureForm(frame: ContextFrame<any, any>)}
     <Form onSubmit={() => submit(frame)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={procedureContext(frame.draft.parameters)}>
         <div class="form-group">
             <InputText id="procedure-name" label="Name:" bind:value={frame.draft.name} />
             <section class="parameter-list" aria-label="Procedure parameters">
@@ -136,9 +138,10 @@
             </section>
             <section class="effect-section" aria-label="Procedure effects">
                 <h3>Effects</h3>
-                <ListEffects bind:values={frame.draft.effects} {stack} ctx={procedureContext(frame.draft.parameters)} />
+                <ListEffects bind:values={frame.draft.effects} {stack} />
             </section>
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 

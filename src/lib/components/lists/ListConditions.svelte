@@ -7,7 +7,8 @@
         isConditionObject,
         type ConditionToken
     } from "$lib/shared/conditionalList";
-    import { createGetterCtx, type CtxBuilder } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "$lib/shared/getterCtx";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
     import CopyPasteData from "../forms/CopyPasteData.svelte";
 
     interface Props {
@@ -17,7 +18,6 @@
         onCancel?: () => void;
         onAfterSubmit?: (value: ConditionToken) => void;
         onCreatePressed?: () => void;
-        ctx?:CtxBuilder
     }
     let {
         values = $bindable<ConditionToken[]>([]),
@@ -25,33 +25,9 @@
         onEdit,
         onCancel,
         onAfterSubmit,
-        onCreatePressed,
-        ctx
+        onCreatePressed
     }: Props = $props();
-    let getterCtx = $state(createGetterCtx());
-    $effect(()=>{
-        if(ctx){
-            if(ctx.allowedGetters)getterCtx.setAllowedGetters(ctx.allowedGetters);
-            if(ctx.allowedObjects)getterCtx.setAllowedObjects(ctx.allowedObjects);
-            if(ctx.actionCategories)getterCtx.setCategories(ctx.actionCategories);
-            if(ctx.selfMetadata)getterCtx.setSelfMetadata(ctx.selfMetadata);
-            
-            getterCtx.varsCallback((e)=>{
-                if(e === 'character/place'){
-                    e = 'place';
-                }
-                if(e === 'self'){
-                    return ctx.selfVars ?? (ctx.selfMetadata
-                     && ctx.selfMetadata != 'action' 
-                     && ctx.selfMetadata != 'autonomy' ? ctx.editor.getVarsNameFrom(ctx.selfMetadata) : []);
-                }
-                if(e === 'temp'){
-                    return ctx.tempVars ?? []
-                }
-                return ctx.editor.getVarsNameFrom(e);
-            })
-        }
-    })
+    const getterContext = getGetterContext();
 
     function tokens(): ConditionToken[] {
         return values ?? [];
@@ -116,12 +92,13 @@
 </script>
 
 {#snippet renderConditionForm(frame: ContextFrame)}
-    <FormCondition
-        bind:value={frame.draft}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(condition) => frame.resolve(condition)}
-        getterCtx = {getterCtx}
-    />
+    <GetterContextProvider value={getterContext?.get()}>
+        <FormCondition
+            bind:value={frame.draft}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(condition) => frame.resolve(condition)}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 <div class="condition-list">

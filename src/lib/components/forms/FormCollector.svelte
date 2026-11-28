@@ -7,7 +7,8 @@
     import FormGetter from "./FormGetter.svelte";
     import ListConditions from "../lists/ListConditions.svelte";
     import { validateConditionalList, type ConditionToken } from "$lib/shared/conditionalList";
-    import type { CtxBuilder } from "$lib/shared/getterCtx";
+    import { getGetterContext, type GetterContextOptions } from "$lib/shared/getterCtx";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
 
     type CollectorKind = 'character'|'place'| 'item' | 'self' | 'connectedPlaces';
     const ENTS = ['character','place','item'];
@@ -19,16 +20,26 @@
         autoAttach?: Record<string, any>;
         attachTo?: string;
         writeFormPropsTo?: Record<string, any>;
-        ctx?:CtxBuilder;
     }
 
     let {
         value = $bindable<CollectorToGet>(),
         stack,
         onCancel,
-        onAfterSubmit,
-        ctx
+        onAfterSubmit
     }: Props = $props();
+    const parentGetterContext = getGetterContext();
+    let collectorGetterContext = $derived.by(():GetterContextOptions | undefined => {
+        const inherited = parentGetterContext?.get();
+        if (!inherited || !value || !['character', 'place', 'item'].includes(value.target)) return inherited;
+        const target = value.target as 'character' | 'place' | 'item';
+        return {
+            ...inherited,
+            selfMetadata: target,
+            allowedGetters: ['self', 'target', 'world', 'runtime'],
+            allowedObjects: target === 'character' ? ['character', 'character/place'] : [target]
+        };
+    });
     let collectIf = $state<ConditionToken[]>([]);
 
     let fromPlaceId = $state<string | Record<string, any>>('');
@@ -103,11 +114,13 @@
 </script>
 
 {#snippet renderGetterPlaceForm(frame: ContextFrame)}
-    <FormGetter
-        bind:value={frame.draft}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(val) => frame.resolve(val)}
-    />
+    <GetterContextProvider value={parentGetterContext?.get()}>
+        <FormGetter
+            bind:value={frame.draft}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(val) => frame.resolve(val)}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 {#snippet inputs()}
@@ -128,14 +141,9 @@
     {#if ['character','place','item'].includes(value.target)}
         <div class="nested-section">
             <h3>Collect if</h3>
-            <ListConditions
-                bind:values={collectIf}
-                {stack}
-                ctx={ctx ? {editor:ctx.editor,
-                    selfMetadata:value.target as 'character'|'place'|'item',
-                    allowedGetters:['self','target','world','runtime'],
-                    allowedObjects:value.target === 'character' ? ['character','character/place'] : [value.target as 'place'|'item'] } : undefined}
-            />
+            <GetterContextProvider value={collectorGetterContext}>
+                <ListConditions bind:values={collectIf} {stack} />
+            </GetterContextProvider>
         </div>
     {:else if value.target === 'connectedPlaces'}
         <InputSelect

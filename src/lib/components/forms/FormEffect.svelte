@@ -10,7 +10,8 @@
     import ListEffects from "../lists/ListEffects.svelte";
     import { InputNumber, InputSelect, InputSwitch, InputText } from "../inputs";
     import { validateConditionalList, type ConditionToken } from "$lib/shared/conditionalList";
-    import { createGetterCtx, type CtxBuilder } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "$lib/shared/getterCtx";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
     import CopyPasteData from "./CopyPasteData.svelte";
     import InputChoice from "../inputs/InputChoice.svelte";
 
@@ -28,16 +29,15 @@
         onAfterSubmit?: (data: EffectFomAction) => void;
         value?: EffectFomAction;
         stack: ContextStack;
-        ctx?:CtxBuilder
     }
 
     let {
         onCancel,
         onAfterSubmit,
         value = $bindable<EffectFomAction>(),
-        stack,
-        ctx
+        stack
     }: Props = $props();
+    const getterContext = getGetterContext();
 
     let data = $state<Record<string, any>>({});
     let selectedType = $state<EffectType>('event');
@@ -47,41 +47,6 @@
     let eventContextFields = $state<EventField[]>([]);
     let eventDataFields = $state<EventField[]>([]);
     let eventContextTags = $state<string[]>([]);
-    let ctxGetter = (()=>{
-        if(!ctx){
-            return createGetterCtx()
-        }
-        
-        let newCtx = createGetterCtx();
-        if(ctx.allowedGetters)newCtx.setAllowedGetters(ctx.allowedGetters);
-        if(ctx.allowedObjects)newCtx.setAllowedObjects(ctx.allowedObjects);
-        if(ctx.actionCategories)newCtx.setCategories(ctx.actionCategories);
-        if(ctx.selfMetadata)newCtx.setSelfMetadata(ctx.selfMetadata);
-
-        if(ctx.editor){
-            return newCtx.varsCallback((e)=>{
-                if(e === 'character/place'){
-                    e = 'place';
-                };
-                if(e === 'temp' && ctx.tempVars){
-                    return ctx.tempVars;
-                }
-                if(e === 'parameter') return ctx.parameterVars ?? [];
-                if(e === 'self'){
-                    return ctx.selfVars ?? (ctx.selfMetadata
-                     && ctx.selfMetadata != 'action' 
-                     && ctx.selfMetadata != 'autonomy' ? ctx.editor.getVarsNameFrom(ctx.selfMetadata) : []);
-                }
-                return ctx.editor.getVarsNameFrom(e);
-            })
-        }
-        return newCtx.varsCallback((e)=>{
-            if(e === 'temp' && ctx.tempVars){
-                return ctx.tempVars;
-            }
-            if(e === 'parameter') return ctx.parameterVars ?? [];
-        })
-    })()
     let lastValue: EffectFomAction | undefined;
     let hasLoadedValue = false;
 
@@ -246,7 +211,7 @@
         const isSetterValue = property === 'value' && selectedType === 'setter';
         const setterScopes = ['self', 'target', 'temp'] as const;
         const valueScopes = ['self', 'target', 'runtime', 'temp', 'world', 'parameter'] as const;
-        const allowedScopes = ctxGetter._getter.getAllowedGetters();
+        const allowedScopes = getterContext?.get()?.allowedGetters ?? ['self','target','temp','runtime','world','parameter'];
         const getterOptions = isSetterVariable
             ? {
                 allowedGetters: setterScopes.filter((scope) => allowedScopes.includes(scope)),
@@ -310,12 +275,12 @@
     }
 
     function selectedProcedure() {
-        return ctx?.editor.getProcedures(true).find(procedure => procedure.name === data.procedure);
+        return getterContext?.get()?.editor?.getProcedures(true).find(procedure => procedure.name === data.procedure);
     }
 
     function changeProcedure(name: string) {
         const previous = data.arguments ?? {};
-        const procedure = ctx?.editor.getProcedures(true).find(candidate => candidate.name === name);
+        const procedure = getterContext?.get()?.editor?.getProcedures(true).find(candidate => candidate.name === name);
         data.procedure = name;
         data.arguments = Object.fromEntries((procedure?.parameters ?? []).map(parameter => [
             parameter.name,
@@ -551,7 +516,7 @@
                 onchange={(event) => changeProcedure((event.currentTarget as HTMLSelectElement).value)}
                 items={[
                     { title: 'Choose a procedure', value: '' },
-                    ...(ctx?.editor.getProcedures(true) ?? []).map(procedure => ({ title: procedure.name, value: procedure.name }))
+                    ...(getterContext?.get()?.editor?.getProcedures(true) ?? []).map(procedure => ({ title: procedure.name, value: procedure.name }))
                 ]}
             />
             {#if selectedProcedure()}
@@ -581,29 +546,32 @@
         {:else if selectedType === 'conditional'}
             <section class="conditional-list" aria-label="Conditions">
                 <h3>Conditions</h3>
-                <ListConditions bind:values={data.conditions} {stack} {ctx}/>
+                <ListConditions bind:values={data.conditions} {stack}/>
             </section>
             <section class="conditional-list" aria-label="True effects">
                 <h3>On true</h3>
-                <ListEffects bind:values={data.onTrue} {stack} {ctx}/>
+                <ListEffects bind:values={data.onTrue} {stack}/>
             </section>
             <section class="conditional-list" aria-label="False effects">
                 <h3>On false</h3>
-                <ListEffects bind:values={data.onFalse} {stack} {ctx}/>
+                <ListEffects bind:values={data.onFalse} {stack}/>
             </section>
         {/if}
     </section>
 {/snippet}
 
 {#snippet renderGetterForm(frame: ContextFrame<Record<string, any>, Record<string, any>>)}
-    <FormGetter
-        getterCtx={ctxGetter}
-        allowedGetters={frame.meta?.allowedGetters}
-        allowedGets={frame.meta?.allowedGets}
-        bind:value={frame.draft}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(getter) => frame.resolve(getter)}
-    />
+    {@const inheritedContext = getterContext?.get()}
+    {@const getterFrameContext = inheritedContext ? { ...inheritedContext, allowedGetters: frame.meta?.allowedGetters ?? inheritedContext.allowedGetters } : undefined}
+    <GetterContextProvider value={getterFrameContext}>
+        <FormGetter
+            allowedGetters={frame.meta?.allowedGetters}
+            allowedGets={frame.meta?.allowedGets}
+            bind:value={frame.draft}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(getter) => frame.resolve(getter)}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 {#snippet renderValueForm(frame: ContextFrame<PrimitiveValue, PrimitiveValue>)}

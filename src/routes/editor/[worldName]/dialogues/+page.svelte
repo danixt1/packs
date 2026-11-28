@@ -14,11 +14,12 @@
     import ListConditions from "$lib/components/lists/ListConditions.svelte";
     import ListEffects from "$lib/components/lists/ListEffects.svelte";
     import ContextHost from "$lib/components/ContextHost.svelte";
+    import GetterContextProvider from "$lib/components/GetterContextProvider.svelte";
     import { createContextStack } from "$lib/shared/contextStack.svelte";
     import { showError, showSucess } from "$lib/notify";
     import ButtonPopUp from "$lib/components/editor/ButtonPopUp.svelte";
     import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
-    import type { CtxBuilder } from "$lib/shared/getterCtx";
+    import type { GetterContextOptions } from "$lib/shared/getterCtx";
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let dialogues = $state(editor.getDialogues());
@@ -28,7 +29,7 @@
         dialogues = editor.getDialogues();
         labelsInfo = editor.getLabels();
     }));
-    let globalCtx:CtxBuilder = {
+    const getterContext:GetterContextOptions = {
         allowedGetters:['self','target','world'],
         allowedObjects:['character','character/place'],
         editor:editor,
@@ -210,6 +211,7 @@
 
 {#snippet renderDialogueForm(frame: any)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={getterContext}>
         <InputText id="dial-id" label="Id" bind:value={frame.draft.id} required wrapDiv autocomplete="off" />
         <InputText id="dial-name" label="Name" bind:value={frame.draft.name} required wrapDiv autocomplete="off" />
         <ContextMembershipInput id="dialogue-contexts" label="Object contexts:" contexts={editor.getContexts()} appliesTo="objects" bind:value={frame.draft._contextPaths} />
@@ -230,11 +232,13 @@
         <div class="form-group">
             <ButtonPopUp text="Configure matching rules" onclick={() => openMatch(frame)}/>
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 
 {#snippet renderNodeForm(frame: any)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={getterContext}>
         <div class="form-group">
             <InputText id="node-id" label="Node Id" bind:value={frame.draft.id} required autocomplete="off" />
             <InputTextArea id="node-text" label="Node Text" bind:value={frame.draft.text} required />
@@ -245,7 +249,7 @@
                 ...editor.getCharacters().map((character) => ({ title: `char:${character.name} (${character.id})`, value: { type: 'character', id: character.id } }))
             ]} />
             <h2>On enter effects:</h2>
-            <ListEffects {stack} bind:values={frame.draft.onEnter} ctx={globalCtx}/>
+            <ListEffects {stack} bind:values={frame.draft.onEnter}/>
             <h2>Choices:</h2>
             {#if (frame.draft.choices || []).length > 0}
                 <ObjectTable
@@ -260,23 +264,26 @@
             {/if}
             <ButtonPopUp text="Add Choice" onclick={() => openChoice(frame)} />
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 
 {#snippet renderChoiceForm(frame: any)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={getterContext}>
         <InputText id="choice-id" label="Id:" bind:value={frame.draft.id} autocomplete='off' wrapDiv />
         <InputTextArea id="choice-text" label="Text:" bind:value={frame.draft.text} wrapDiv required />
         <InputText id="choice-next-node" label="Next node:" bind:value={frame.draft.nextNodeId} autocomplete="off" wrapDiv />
         <InputSwitch id="choice-end-dialogue" label="End dialogue" bind:value={frame.draft.endDialogue} wrapDiv />
         <div class="form-group">
             <h2>Conditions</h2>
-            <ListConditions {stack} bind:values={frame.draft.conditions} ctx={globalCtx}/>
+            <ListConditions {stack} bind:values={frame.draft.conditions}/>
         </div>
         <div class="form-group">
             <h2>Choice effects</h2>
-            <ListEffects {stack} bind:values={frame.draft.effects} ctx={globalCtx}/>
+            <ListEffects {stack} bind:values={frame.draft.effects}/>
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 
@@ -285,6 +292,7 @@
     {@const itemLabels = labelsInfo.map((label) => ({ value: label.name, title: label.title || label.name }))}
     {@const selectedKey = frame.draft._in && frame.draft._label ? `${frame.draft._in}Labels${frame.draft._label}` : ''}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
+        <GetterContextProvider value={getterContext}>
         <div class="form-group">
             <div class="info">
                 <p>Set the priority in the dialogue settings when multiple dialogues can match. It is also a good idea to create a fallback dialogue without matching rules.</p>
@@ -310,8 +318,9 @@
                 {/key}
             {/if}
             <h2>Conditions</h2>
-            <ListConditions {stack} bind:values={frame.draft.conditions} ctx={globalCtx}/>
+            <ListConditions {stack} bind:values={frame.draft.conditions}/>
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 

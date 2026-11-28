@@ -19,8 +19,9 @@
     import FormAutonomy from "$lib/components/forms/FormAutonomy.svelte";
     import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
     import ContextHost from "$lib/components/ContextHost.svelte";
+    import GetterContextProvider from "$lib/components/GetterContextProvider.svelte";
     import { createContextStack } from "$lib/shared/contextStack.svelte";
-    import type { CtxBuilder } from "$lib/shared/getterCtx";
+    import type { GetterContextOptions } from "$lib/shared/getterCtx";
 
     type CharacterFormData = Character & {
         oid?: string;
@@ -39,7 +40,7 @@
         characters = editor.getCharacters();
         labelsInfo = editor.getLabels();
     }));
-    let ctxAutonomy:CtxBuilder = $state({
+    let autonomyGetterContext:GetterContextOptions = $state({
         allowedGetters:['self','runtime','world'],
         allowedObjects:['autonomy','character','character/place'],
         selfMetadata:'character',
@@ -226,14 +227,15 @@
 {/snippet}
 
 {#snippet renderAutonomyForm(frame: any)}
-    <FormAutonomy
-        bind:value={frame.draft}
-        {stack}
-        ctx = {ctxAutonomy}
-        actions={editor.getActions()}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(autonomy) => frame.resolve(autonomy)}
-    />
+    <GetterContextProvider value={autonomyGetterContext}>
+        <FormAutonomy
+            bind:value={frame.draft}
+            {stack}
+            actions={editor.getActions()}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(autonomy) => frame.resolve(autonomy)}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 <EditorWrapper>

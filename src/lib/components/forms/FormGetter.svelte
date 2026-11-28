@@ -3,9 +3,12 @@
     import Form from "../Form.svelte";
     import CopyPasteData from "./CopyPasteData.svelte";
     import { createGetterFormLogic,type PropsFormGetter } from "./formGetterData.svelte";
+    import { getGetterContext } from "$lib/shared/getterCtx";
 
     let {value = $bindable(),autoAttach = $bindable(),writeFormPropsTo=$bindable(),...props}:PropsFormGetter = $props();
+    const getterContext = getGetterContext();
     let g = $derived(createGetterFormLogic({...props,
+        getterContext,
         get writeFormPropsTo(){return writeFormPropsTo},
         set writeFormPropsTo(v){writeFormPropsTo = v},
         get value(){return value},

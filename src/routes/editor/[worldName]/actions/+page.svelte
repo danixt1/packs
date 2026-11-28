@@ -12,14 +12,14 @@
     import ListConditions from "$lib/components/lists/ListConditions.svelte";
     import ListEffects from "$lib/components/lists/ListEffects.svelte";
     import ContextHost from "$lib/components/ContextHost.svelte";
+    import GetterContextProvider from "$lib/components/GetterContextProvider.svelte";
     import { createContextStack,type ContextFrame } from "$lib/shared/contextStack.svelte";
     import { validateActionDraft } from "$lib/shared/actionValidation";
     import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
     import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
     import { showError, showSucess } from "$lib/notify";
     import type { ActionDeclaration, CollectorToGet } from "$lib/types/data/declarative";
-    import type { GettersType } from "$lib/types/data/getters";
-    import type { allowedObjectsStructures, CtxBuilder, ObjectsWithMetadata } from "$lib/shared/getterCtx";
+    import type { allowedObjectsStructures, GetterContextOptions, ObjectsWithMetadata } from "$lib/shared/getterCtx";
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let actions = $state(editor.getActions());
@@ -29,11 +29,11 @@
         actions = editor.getActions();
     }));
 
-    let baseCtx:CtxBuilder ={allowedGetters:['runtime','self','target','temp','world'] as GettersType[],editor:editor,allowedObjects:['action','character','character/place','item','place'],actionCategories:editor.getCategories()}
+    function createActionContext():GetterContextOptions {
+        return {allowedGetters:['runtime','self','target','temp','world'],editor,allowedObjects:['action','character','character/place','item','place'],actionCategories:editor.getCategories()};
+    }
     
-    function setAvaliableObjectsForCtx(collectors:CollectorToGet[],ctx?:CtxBuilder){
-        
-        if(!ctx)return;
+    function setAvaliableObjectsForCtx(collectors:CollectorToGet[],ctx:GetterContextOptions){
         let allowed:Set<allowedObjectsStructures> = new Set(['action']);
         let selfMetadata:ObjectsWithMetadata | null = null;
         for(const collector of collectors){
@@ -81,7 +81,7 @@
             title: 'New Action',
             data: emptyAction(),
             render: renderActionForm,
-            meta: { mode: 'create',ctx:{...baseCtx} }
+            meta: { mode: 'create',getterContext:createActionContext() }
         });
 
         if (result) {
@@ -103,12 +103,13 @@
         initial.onInterrupt ??= [];
         initial.onComplete ??= [];
         initial._contextPaths = editor.getObjectContexts('action', initial.name);
-        setAvaliableObjectsForCtx(initial.targets,baseCtx);
+        const getterContext = createActionContext();
+        setAvaliableObjectsForCtx(initial.targets,getterContext);
         const result = await stack.push<any, any>({
             title: `Edit ${initial.name}`,
             data: initial,
             render: renderActionForm,
-            meta: { mode: 'edit', editingOid,ctx:{...baseCtx} }
+            meta: { mode: 'edit', editingOid,getterContext }
         });
 
         if (result) {
@@ -247,12 +248,13 @@
 
 {#snippet renderActionForm(frame: ContextFrame)}
     <Form onSubmit={() => onSubmit(frame)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={frame.meta?.getterContext}>
         <InputText id="action-name" label="Id:" bind:value={frame.draft.name} required autocomplete="off" wrapDiv />
         <InputTextArea id="action-description" label="Description:" bind:value={frame.draft.description} wrapDiv />
         <ContextMembershipInput id="action-contexts" label="Object contexts:" contexts={editor.getContexts()} appliesTo="objects" bind:value={frame.draft._contextPaths} />
         <div class="form-group b-line">
             <h3>Collect Targets:</h3>
-            <ListCollectors {stack} ctx={baseCtx} bind:values={frame.draft.targets} onAfterSubmit={()=>{setAvaliableObjectsForCtx(frame.draft.targets,frame.meta?.ctx)}} />
+            <ListCollectors {stack} bind:values={frame.draft.targets} onAfterSubmit={()=>{setAvaliableObjectsForCtx(frame.draft.targets,frame.meta?.getterContext)}} />
         </div>
         {#if frame.draft.targets && frame.draft.targets.length > 0}
         <InputNumber id="action-time" label="Execution time:" bind:value={frame.draft.executionTime} required min={0} wrapDiv />
@@ -285,15 +287,15 @@
         </div>
         <div class="form-group">
             <h3>Activation conditions</h3>
-            <ListConditions {stack} bind:values={frame.draft.activationConditions} ctx={frame.meta?.ctx}/>
+            <ListConditions {stack} bind:values={frame.draft.activationConditions}/>
         </div>
         <div class="form-group">
             <h3>Effects on activate</h3>
-            <ListEffects {stack} bind:values={frame.draft.onActivate} ctx={frame.meta?.ctx}/>
+            <ListEffects {stack} bind:values={frame.draft.onActivate}/>
         </div>
         <div class="form-group">
             <h3>Effects on complete</h3>
-            <ListEffects {stack} bind:values={frame.draft.onComplete} ctx={frame.meta?.ctx}/>
+            <ListEffects {stack} bind:values={frame.draft.onComplete}/>
         </div>
         <div class="form-group">
             <h3>Interruption</h3>
@@ -306,9 +308,10 @@
         </div>
         <div class="form-group">
             <h3>Effects on interrupt</h3>
-            <ListEffects {stack} bind:values={frame.draft.onInterrupt} ctx={frame.meta?.ctx}/>
+            <ListEffects {stack} bind:values={frame.draft.onInterrupt}/>
         </div>
         {/if}
+        </GetterContextProvider>
     </Form>
 {/snippet}
 
@@ -327,14 +330,16 @@
 
 {#snippet renderInterruptionForm(frame: any)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={createActionContext()}>
         <div class="form-group">
             <h3>Self interruption conditions</h3>
-            <ListConditions {stack} bind:values={frame.draft.interruptSelfConditions} ctx={baseCtx}/>
+            <ListConditions {stack} bind:values={frame.draft.interruptSelfConditions}/>
         </div>
         <div class="form-group">
             <h3>Target interruption conditions</h3>
-            <ListConditions {stack} bind:values={frame.draft.interruptTargetConditions} ctx={baseCtx}/>
+            <ListConditions {stack} bind:values={frame.draft.interruptTargetConditions}/>
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 

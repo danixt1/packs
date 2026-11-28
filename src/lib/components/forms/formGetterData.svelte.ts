@@ -1,5 +1,5 @@
 import { showError } from "$lib/notify";
-import type { GetterCtx } from "$lib/shared/getterCtx";
+import type { GetterContextReference } from "$lib/shared/getterCtx";
 import { untrack } from "svelte";
 
 export interface GetterDeclarator {
@@ -18,7 +18,7 @@ export interface PropsFormGetter {
     attachTo?: string;
     writeFormPropsTo?:Record<string,any>;
     /** Object with auxiliar hint system to the get*/
-    getterCtx?:GetterCtx
+    getterContext?:GetterContextReference
     /** Restrict the available getter scopes for a specific field. */
     allowedGetters?: ('self'|'target'|'runtime'|'temp'|'world'|'parameter')[]
     /** Restrict whether the field reads variables or metadata. */
@@ -97,7 +97,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         lastWrittenValue = valueSnapshot();
     }
     let allowedTypes = $derived.by(()=>{
-        let allowedGetters = props.allowedGetters ?? props.getterCtx?._getter.getAllowedGetters();
+        let allowedGetters = props.allowedGetters ?? props.getterContext?.get()?.allowedGetters;
         const allEments = [
             {title:'Self',value:'self'},
             {title:'Target',value:'target'},
@@ -124,20 +124,29 @@ export function createGetterFormLogic(props:PropsFormGetter){
     updateMetadataOpts();
 
     function setObjectOptions(mode:'general'|'runtime'){
-        const allowedObjects = props.getterCtx?._getter.getAllowedObjects();
+        const allowedObjects = props.getterContext?.get()?.allowedObjects;
         return allowedObjects
             ? OBJECTS_OPTS[mode].filter((e)=>allowedObjects.includes(e.value as any))
             : OBJECTS_OPTS[mode];
     }
     function getVariableSuggestions(){
-        const getter = props.getterCtx?._getter;
-        if(!getter) return [];
+        const context = props.getterContext?.get();
+        if(!context) return [];
         const source = _in === 'self' ? 'self'
             : _in === 'temp' ? 'temp'
             : _in === 'world' ? 'world'
             : _in === 'parameter' ? 'parameter'
             : _target;
-        return [...new Set(getter.getVars(source as any) ?? [])];
+        const target = source === 'character/place' ? 'place' : source;
+        if(target === 'temp' && context.tempVars) return [...new Set(context.tempVars)];
+        if(target === 'parameter') return [...new Set(context.parameterVars ?? [])];
+        if(target === 'self') {
+            const metadata = context.selfMetadata;
+            return [...new Set(context.selfVars ?? (metadata && metadata !== 'action' && metadata !== 'autonomy'
+                ? context.editor?.getVarsNameFrom(metadata)
+                : []) ?? [])];
+        }
+        return [...new Set(context.editor?.getVarsNameFrom(target as any) ?? [])];
     }
     function updateItemOps(){
         getItems =[];
@@ -157,7 +166,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         if(_get != 'metadata'){
             return [];
         }
-        const selfMetadata = props.getterCtx?._getter.getSelfMetadata();
+        const selfMetadata = props.getterContext?.get()?.selfMetadata;
         if(_in === 'self' && selfMetadata){
             metadataItems = METADATA_OPTS[selfMetadata];
         }

@@ -1,6 +1,7 @@
 <script lang="ts">
     import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
-    import { type CtxBuilder } from "$lib/shared/getterCtx";
+    import { getGetterContext, type GetterContextOptions } from "$lib/shared/getterCtx";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
     import type { EffectFomAction, VariableModify } from "$lib/types/data/declarative";
     import CopyPasteData from "../forms/CopyPasteData.svelte";
     import FormEffect from "../forms/FormEffect.svelte";
@@ -13,7 +14,6 @@
         onCancel?: () => void;
         onAfterSubmit?: (value: EffectFomAction) => void;
         onCreatePressed?: () => void;
-        ctx?:CtxBuilder
     }
 
     let {
@@ -22,9 +22,9 @@
         onEdit,
         onCancel,
         onAfterSubmit,
-        onCreatePressed,
-        ctx
+        onCreatePressed
     }: Props = $props();
+    const parentGetterContext = getGetterContext();
 
     let items = $state<EffectFomAction[]>([]);
     let tempVarsWithPosition = $state<{varName:string,index:number}[]>([]);
@@ -47,28 +47,20 @@
         items = next;
         values = next;
     }
-    function newCtx(tempVars:string[]):CtxBuilder|undefined{
-        if(!ctx)return undefined;
-        return {
-            allowedGetters:ctx.allowedGetters,
-            editor:ctx.editor,
-            tempVars:tempVars,
-            allowedObjects:ctx.allowedObjects,
-            actionCategories:ctx.actionCategories,
-            selfMetadata:ctx.selfMetadata,
-            selfVars:ctx.selfVars,
-            parameterVars:ctx.parameterVars
-        }
+    function getEffectContext(tempVars:string[]):GetterContextOptions | undefined {
+        const inherited = parentGetterContext?.get();
+        if(!inherited) return undefined;
+        return { ...inherited, tempVars };
     }
 
     async function handleStackCreate() {
         if (!stack) return;
         
-        let localCtx = newCtx(tempVarsWithPosition.map(e => e.varName));
+        let localCtx = getEffectContext(tempVarsWithPosition.map(e => e.varName));
         const result = await stack.push<EffectFomAction, EffectFomAction>({
             title: 'Add Effect',
             data: { type: 'event', event: '' },
-            meta:{mode:'create',ctx:localCtx},
+            meta:{mode:'create',getterContext:localCtx},
             render: renderEffectForm
         });
         if (result) {
@@ -86,7 +78,7 @@
 
     async function handleStackEdit(effect: EffectFomAction, index: number) {
         if (!stack) return;
-        let localCtx = newCtx(tempVarsWithPosition.filter(e => e.index <= index).map(e => e.varName));
+        let localCtx = getEffectContext(tempVarsWithPosition.filter(e => e.index <= index).map(e => e.varName));
 
         if(effect.type === 'setter' && effect.var.in === 'temp-variable'){
             tempVarsWithPosition = tempVarsWithPosition.filter(e => e.varName != effect.var.variable);
@@ -94,7 +86,7 @@
         const result = await stack.push<EffectFomAction, EffectFomAction>({
             title: `Edit Effect (${(new DOMParser()).parseFromString(label(effect), 'text/html').body.textContent})`,
             data: $state.snapshot(effect),
-            meta:{mode:'edit',ctx:localCtx},
+            meta:{mode:'edit',getterContext:localCtx},
             render: renderEffectForm
         });
         if (result) {
@@ -189,13 +181,14 @@
 </script>
 
 {#snippet renderEffectForm(frame: ContextFrame)}
-    <FormEffect
-        ctx = {frame.meta?.ctx}
-        stack={stack!}
-        bind:value={frame.draft}
-        onCancel={() => frame.cancel()}
-        onAfterSubmit={(effect) => frame.resolve(effect)}
-    />
+    <GetterContextProvider value={frame.meta?.getterContext ?? parentGetterContext?.get()}>
+        <FormEffect
+            stack={stack!}
+            bind:value={frame.draft}
+            onCancel={() => frame.cancel()}
+            onAfterSubmit={(effect) => frame.resolve(effect)}
+        />
+    </GetterContextProvider>
 {/snippet}
 
 <div class="effect-list form-group">

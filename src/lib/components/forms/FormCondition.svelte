@@ -7,7 +7,8 @@
     import Form from "../Form.svelte";
     import FormGetter from "./FormGetter.svelte";
     import FormValue from "./FormValue.svelte";
-    import type { GetterCtx } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "$lib/shared/getterCtx";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
     import InputChoice from "../inputs/InputChoice.svelte";
 
     type OperandName = 'left' | 'right' | 'variableToCheck';
@@ -31,7 +32,6 @@
         autoAttach?: Record<string, any>;
         attachTo?: string;
         writeFormPropsTo?: Record<string, any>;
-        getterCtx:GetterCtx;
     }
 
     let {
@@ -41,9 +41,9 @@
         stack,
         autoAttach = $bindable(),
         attachTo,
-        writeFormPropsTo = $bindable(),
-        getterCtx
+        writeFormPropsTo = $bindable()
     }: Props = $props();
+    const getterContext = getGetterContext();
 
     let activeEditor = $state<'condition' | OperandName>('condition');
     let operandMode = $state<OperandMode>('getter');
@@ -152,32 +152,33 @@
 
 {#snippet renderOperandForm(frame: any)}
     {@const currentVal = frame.draft.val}
-    <div class="operand-editor">
-        <InputChoice
-            id="operand-mode"
-            label="Value source:"
-            wrapDiv
-            bind:selected={frame.draft.mode}
-            items={[
-                { title: 'Getter', value: 'getter' },
-                { title: 'Literal value', value: 'value' }
-            ]}
-        />
-        {#if frame.draft.mode === 'getter'}
-            <FormGetter
-                value={typeof currentVal === 'object' && currentVal?.type === 'getter' ? currentVal : {}}
-                onAfterSubmit={(val) => frame.resolve(val)}
-                onCancel={() => frame.cancel()}
-                getterCtx={getterCtx}
+    <GetterContextProvider value={getterContext?.get()}>
+        <div class="operand-editor">
+            <InputChoice
+                id="operand-mode"
+                label="Value source:"
+                wrapDiv
+                bind:selected={frame.draft.mode}
+                items={[
+                    { title: 'Getter', value: 'getter' },
+                    { title: 'Literal value', value: 'value' }
+                ]}
             />
-        {:else}
-            <FormValue
-                value={typeof currentVal === 'object' ? '' : (currentVal ?? '')}
-                onAfterSubmit={(val) => frame.resolve(val)}
-                onCancel={() => frame.cancel()}
-            />
-        {/if}
-    </div>
+            {#if frame.draft.mode === 'getter'}
+                <FormGetter
+                    value={typeof currentVal === 'object' && currentVal?.type === 'getter' ? currentVal : {}}
+                    onAfterSubmit={(val) => frame.resolve(val)}
+                    onCancel={() => frame.cancel()}
+                />
+            {:else}
+                <FormValue
+                    value={typeof currentVal === 'object' ? '' : (currentVal ?? '')}
+                    onAfterSubmit={(val) => frame.resolve(val)}
+                    onCancel={() => frame.cancel()}
+                />
+            {/if}
+        </div>
+    </GetterContextProvider>
 {/snippet}
 
 {#snippet inputs()}
@@ -235,15 +236,16 @@
         {#if activeOperand}
             {#key nestedFormKey}
                 {#if operandMode === 'getter'}
-                    <FormGetter
-                        bind:value={operandValue}
-                        bind:autoAttach={data}
-                        attachTo={activeOperand}
-                        bind:writeFormPropsTo={nestedFormProps}
-                        onAfterSubmit={returnToCondition}
-                        onCancel={returnToCondition}
-                        getterCtx={getterCtx}
-                    />
+                    <GetterContextProvider value={getterContext?.get()}>
+                        <FormGetter
+                            bind:value={operandValue}
+                            bind:autoAttach={data}
+                            attachTo={activeOperand}
+                            bind:writeFormPropsTo={nestedFormProps}
+                            onAfterSubmit={returnToCondition}
+                            onCancel={returnToCondition}
+                        />
+                    </GetterContextProvider>
                 {:else}
                     <FormValue
                         bind:value={operandValue}

@@ -10,12 +10,13 @@
     import Popup from '$lib/components/Popup.svelte';
     import { showError, showInfo, showSucess } from '$lib/notify';
     import ContextHost from '$lib/components/ContextHost.svelte';
+    import GetterContextProvider from '$lib/components/GetterContextProvider.svelte';
     import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
     import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
     import ContextMembershipInput from '$lib/components/editor/ContextMembershipInput.svelte';
     import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
     import type { EventConditions, TextTemplate, TextTemplateEventRoleMatch } from '$lib/types/data/declarative';
-    import type { CtxBuilder } from '$lib/shared/getterCtx';
+    import type { GetterContextOptions } from '$lib/shared/getterCtx';
 
     type TemplateRole = TextTemplateEventRoleMatch & { name: string };
     type TemplateData = Partial<TextTemplate> & {
@@ -43,7 +44,7 @@
     }));
 
     const stack = createContextStack();
-    let ctx:CtxBuilder = $state({
+    let getterContext:GetterContextOptions = $state({
         allowedGetters:['runtime','world'],
         allowedObjects:['event'],
         editor:editor,
@@ -329,6 +330,7 @@
 
 {#snippet renderRoleForm(frame: any)}
     <Form onSubmit={() => submitRole(frame)} onCancel={() => frame.cancel()}>
+    <GetterContextProvider value={getterContext}>
         <InputText id="template-role-name" label="Role name:" bind:value={frame.draft._roleName} required autocomplete="off" wrapDiv />
         <InputText id="template-role-event" label="Event name:" bind:value={frame.draft._roleEvent} required autocomplete="off" wrapDiv suggestions={editor.getListEvents()} />
         <InputCard id="template-role-filters" label="Event filters:" items={eventConditions} bind:selectedItems={frame.draft._roleFilters} wrapDiv />
@@ -338,8 +340,9 @@
         <InputText id="template-role-same-place" label="Same place as role (optional):" bind:value={frame.draft._samePlaceAs} autocomplete="off" wrapDiv />
         <div class="form-group">
             <h3>Role conditions</h3>
-            <ListConditions {stack} bind:values={frame.draft._roleConditions} {ctx} />
+            <ListConditions {stack} bind:values={frame.draft._roleConditions} />
         </div>
+        </GetterContextProvider>
     </Form>
 {/snippet}
 

@@ -89,17 +89,19 @@ test('configures a procedure call from its declared parameters', async () => {
     };
     const editor = new WorldEditor(world);
     const onAfterSubmit = vi.fn();
-    const screen = await render(FormEffect, {
-        stack: createContextStack(),
-        onAfterSubmit,
-        ctx: {
-            editor,
-            allowedGetters: ['self', 'target', 'runtime', 'temp', 'world'],
-            allowedObjects: ['character', 'character/place', 'place', 'item', 'action'],
-            selfMetadata: 'character'
+    const screen = await render(FormEffectStackHarness, {
+        props: {
+            onAfterSubmit,
+            getterContextValue: {
+                editor,
+                allowedGetters: ['self', 'target', 'runtime', 'temp', 'world'],
+                allowedObjects: ['character', 'character/place', 'place', 'item', 'action'],
+                selfMetadata: 'character'
+            }
         }
     });
 
+    await screen.getByRole('button', { name: 'Open effect' }).click();
     await screen.getByTestId('effect-type-call-procedure').click();
     await screen.getByTestId('input-effect-procedure').selectOptions('applyDamage');
     await expect.element(screen.getByTestId('input-procedure-argument-amount')).toBeVisible();
@@ -124,13 +126,15 @@ test('offers procedure parameters as setter value getters inside a conditional e
     };
     const editor = new WorldEditor(world);
     const screen = await render(FormEffectStackHarness, {
-        initialValue: { type: 'conditional', conditions: [], onTrue: [], onFalse: [] },
-        ctx: {
-            editor,
-            allowedGetters: ['self', 'target', 'runtime', 'temp', 'world', 'parameter'],
-            allowedObjects: ['character', 'character/place', 'place', 'item', 'action'],
-            selfMetadata: 'character',
-            parameterVars: ['amount']
+        props: {
+            initialValue: { type: 'conditional', conditions: [], onTrue: [], onFalse: [] },
+            getterContextValue: {
+                editor,
+                allowedGetters: ['self', 'target', 'runtime', 'temp', 'world', 'parameter'],
+                allowedObjects: ['character', 'character/place', 'place', 'item', 'action'],
+                selfMetadata: 'character',
+                parameterVars: ['amount']
+            }
         }
     });
 
@@ -143,6 +147,8 @@ test('offers procedure parameters as setter value getters inside a conditional e
 
     await expect.element(screen.getByTestId('input-getter-location').last()).toHaveValue('parameter');
     await expect.element(screen.getByTestId('input-getter-variable').last()).toBeVisible();
+    await screen.getByTestId('input-getter-variable').last().click();
+    await expect.element(screen.getByRole('option', { name: 'amount' })).toBeVisible();
 });
 
 test('edits structured event context and payload fields', async () => {
@@ -221,13 +227,10 @@ test('edits the literal value of a setter effect', async () => {
 test('edits a getter value for a setter effect', async () => {
     const stack = createContextStack();
     const valueGetter = { type: 'getter', in: 'temp-variable', variable: 'damage' } as const;
-    const screen = await render(FormEffect, {
-        stack,
-        value: { ...setterEffect, value: valueGetter }
-    });
+    const screen = await render(FormEffect, { stack, value: { ...setterEffect, value: valueGetter } });
 
     await expect.element(screen.getByTestId('input-effect-value-kind')).toHaveValue('getter');
-    await screen.getByRole('button', { name: 'Edit value getter' }).click();
+        await screen.getByRole('button', { name: 'Edit value getter' }).click();
 
     expect(stack.current?.title).toBe('Configure Value Getter');
     expect(stack.current?.draft).toEqual(valueGetter);
@@ -251,14 +254,11 @@ test('renders only one getter editor at a time for move effects', async () => {
 });
 
 test('renders conditional lists together in the main effect form', async () => {
-    const conditionalEffect: EffectFomAction = {
-        type: 'conditional',
-        conditions: [],
-        onTrue: [],
-        onFalse: []
-    };
     const stack = createContextStack();
-    const screen = await render(FormEffect, { stack, value: conditionalEffect });
+    const screen = await render(FormEffect, {
+        stack,
+        value: { type: 'conditional', conditions: [], onTrue: [], onFalse: [] }
+    });
 
     await expect.element(screen.getByRole('region', { name: 'Conditions' })).toBeVisible();
     await expect.element(screen.getByRole('region', { name: 'True effects' })).toBeVisible();
@@ -266,7 +266,7 @@ test('renders conditional lists together in the main effect form', async () => {
     await expect.element(screen.getByRole('button', { name: 'Add Condition' })).toBeVisible();
     await expect.element(screen.getByRole('button', { name: 'Add Effect' }).first()).toBeVisible();
     await expect.element(screen.getByRole('button', { name: 'Add Effect' }).last()).toBeVisible();
-    expect(stack.depth).toBe(0);
+        expect(stack.depth).toBe(0);
 });
 for(const effectName of ['Move','Event','Conditional','Set variable','Start dialogue','Call procedure']){
     test(`fail on not passed data on ${effectName}`,async ()=>{
