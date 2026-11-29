@@ -4,7 +4,8 @@
         title?:string,
         /** Parent separated by dots, every dot add a extra space in select*/
         parent?:string | null,
-        parentTitle?:string
+        parentTitle?:string,
+        disabled?:boolean
     }
     export interface ItemSelection {
         name:string;
@@ -30,6 +31,7 @@
         return item.parent ? `${item.parent}.${item.name}` : item.name;
     }
     function changeStateOf(item:ItemList,checked:boolean){
+        if(item.disabled) return;
         const selection = { name:item.name, parent:item.parent ?? null };
         const next = checked
             ? [...value, selection]
@@ -70,7 +72,7 @@
         {#each filteredItems as item (item.parent ? `${item.parent}.${item.name}` : item.name)}
             {@const depth = item.parent ? item.parent.split('.').length : 0}
             <label class="item-option" style={`--item-depth:${depth}`}>
-                <input type="checkbox" checked={isSelected(item)} onchange={(event) => changeStateOf(item,event.currentTarget.checked)}>
+                <input type="checkbox" checked={isSelected(item)} disabled={item.disabled} onchange={(event) => changeStateOf(item,event.currentTarget.checked)}>
                 <span class="item-title">
                     {#if item.parent && !visibleItemPaths.has(item.parent)}
                         <span class="parent">{item.parentTitle || item.parent}</span>

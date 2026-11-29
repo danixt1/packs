@@ -94,6 +94,7 @@
 {#snippet renderConditionForm(frame: ContextFrame)}
     <GetterContextProvider value={getterContext?.get()}>
         <FormCondition
+            {stack}
             bind:value={frame.draft}
             onCancel={() => frame.cancel()}
             onAfterSubmit={(condition) => frame.resolve(condition)}

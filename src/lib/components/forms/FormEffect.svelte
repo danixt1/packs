@@ -567,6 +567,8 @@
         <FormGetter
             allowedGetters={frame.meta?.allowedGetters}
             allowedGets={frame.meta?.allowedGets}
+            stack={stack}
+            frameId={frame.id}
             bind:value={frame.draft}
             onCancel={() => frame.cancel()}
             onAfterSubmit={(getter) => frame.resolve(getter)}

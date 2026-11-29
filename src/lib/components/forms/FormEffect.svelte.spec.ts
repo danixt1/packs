@@ -2,6 +2,7 @@ import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import FormEffect from './FormEffect.svelte';
 import FormEffectStackHarness from './__tests__/FormEffectStackHarness.svelte';
+import FormGetterDomIdsHarness from './__tests__/FormGetterDomIdsHarness.svelte';
 import type { EffectFomAction } from '$lib/types/data/declarative';
 import { createContextStack } from '$lib/shared/contextStack.svelte';
 import { fillGetter } from './__tests__/testUtils';
@@ -143,11 +144,11 @@ test('offers procedure parameters as setter value getters inside a conditional e
     await screen.getByTestId('effect-type-setter').last().click();
     await screen.getByTestId('input-effect-value-kind').last().selectOptions('Getter');
     await screen.getByRole('button', { name: 'Edit value getter' }).click();
-    await screen.getByTestId('input-getter-location').last().selectOptions('parameter');
+    await screen.getByTestId(/^input-.*getter-location$/).last().selectOptions('parameter');
 
-    await expect.element(screen.getByTestId('input-getter-location').last()).toHaveValue('parameter');
-    await expect.element(screen.getByTestId('input-getter-variable').last()).toBeVisible();
-    await screen.getByTestId('input-getter-variable').last().click();
+    await expect.element(screen.getByTestId(/^input-.*getter-location$/).last()).toHaveValue('parameter');
+    await expect.element(screen.getByTestId(/^input-.*getter-variable$/).last()).toBeVisible();
+    await screen.getByTestId(/^input-.*getter-variable$/).last().click();
     await expect.element(screen.getByRole('option', { name: 'amount' })).toBeVisible();
 });
 
@@ -268,6 +269,57 @@ test('renders conditional lists together in the main effect form', async () => {
     await expect.element(screen.getByRole('button', { name: 'Add Effect' }).last()).toBeVisible();
         expect(stack.depth).toBe(0);
 });
+
+test('offers variable quick-create from a getter nested in a conditional effect condition', async () => {
+    const world: World = {
+        name: 'Editor Test', description: '', version: [1, 0, 0],
+        characters: [{ id: 'alice', name: 'Alice', controlledByPlayer: false, vars: [] }],
+        places: [], items: [], actions: [], vars: [], textTemplates: []
+    };
+    const editor = new WorldEditor(world);
+    const screen = await render(FormEffectStackHarness, {
+        props: {
+            initialValue: { type: 'conditional', conditions: [], onTrue: [], onFalse: [] },
+            getterContextValue: {
+                editor,
+                allowedGetters: ['self', 'target', 'runtime', 'temp', 'world'],
+                allowedObjects: ['character'],
+                selfMetadata: 'character'
+            }
+        }
+    });
+
+    await screen.getByRole('button', { name: 'Open effect' }).click();
+    await screen.getByRole('button', { name: 'Add Condition' }).click();
+    await screen.getByRole('button', { name: 'left' }).click();
+    await screen.getByTestId('input-radio-operand-mode-getter').click();
+    await screen.getByTestId(/^input-.*getter-location$/).selectOptions('self');
+    await screen.getByTestId(/^input-.*getter-variable$/).fill('energy');
+
+    await expect.element(screen.getByTestId(/^variable-warning-.*getter-variable$/)).toBeVisible();
+    await expect.element(screen.getByTestId(/^create-variable-.*getter-variable$/)).toBeVisible();
+});
+
+test('namespaces DOM IDs for simultaneously mounted getter frames without changing getter data', async () => {
+    const screen = await render(FormGetterDomIdsHarness);
+    await screen.getByRole('button', { name: 'Open first getter' }).click();
+    await screen.getByRole('button', { name: 'Open second getter' }).click();
+
+    const expectedIds = [
+        'frame_1-getter-location', 'frame_1-getter-get', 'frame_1-getter-variable', 'frame_1-getter-fallback',
+        'frame_2-getter-location', 'frame_2-getter-get', 'frame_2-getter-variable', 'frame_2-getter-fallback'
+    ];
+    for (const id of expectedIds) {
+        await expect.element(screen.getByTestId(`input-${id}`)).toBeInTheDocument();
+    }
+    for (const id of ['getter-location', 'getter-get', 'getter-variable', 'getter-fallback']) {
+        await expect.element(screen.getByTestId(`input-${id}`)).not.toBeInTheDocument();
+    }
+
+    const allIds = Array.from(screen.container.querySelectorAll('[id]'), (element) => element.id);
+    expect(allIds).toHaveLength(new Set(allIds).size);
+});
+
 for(const effectName of ['Move','Event','Conditional','Set variable','Start dialogue','Call procedure']){
     test(`fail on not passed data on ${effectName}`,async ()=>{
         const onAfterSubmit = vi.fn();

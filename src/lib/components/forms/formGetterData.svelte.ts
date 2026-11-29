@@ -1,5 +1,7 @@
 import { showError } from "$lib/notify";
 import type { GetterContextReference } from "$lib/shared/getterCtx";
+import type { ContextStack } from "$lib/shared/contextStack.svelte";
+import type { VariableCreationTargetKind } from "$lib/shared/worldEditor";
 import { untrack } from "svelte";
 
 export interface GetterDeclarator {
@@ -19,6 +21,12 @@ export interface PropsFormGetter {
     writeFormPropsTo?:Record<string,any>;
     /** Object with auxiliar hint system to the get*/
     getterContext?:GetterContextReference
+    stack?: ContextStack
+    /**
+     * Stable ContextStack frame ID used only to namespace generated DOM input IDs.
+     * It does not affect getter data, serialization, stack navigation, or runtime behavior.
+     */
+    frameId?: string
     /** Restrict the available getter scopes for a specific field. */
     allowedGetters?: ('self'|'target'|'runtime'|'temp'|'world'|'parameter')[]
     /** Restrict whether the field reads variables or metadata. */
@@ -82,6 +90,7 @@ export const METADATA_OPTS = {
     ]
 }
 export function createGetterFormLogic(props:PropsFormGetter){
+    const inputId = (id:string) => props.frameId ? `${props.frameId}-${id}` : id;
     // `props.value` is shared with the caller. Keep a snapshot of writes made
     // here so the synchronisation effect does not feed those writes back into
     // the form as if they had come from outside.
@@ -147,6 +156,19 @@ export function createGetterFormLogic(props:PropsFormGetter){
                 : []) ?? [])];
         }
         return [...new Set(context.editor?.getVarsNameFrom(target as any) ?? [])];
+    }
+    function getVariableCreationKind():VariableCreationTargetKind | undefined {
+        if(_get !== 'variable') return undefined;
+        if(_in === 'world') return 'world';
+        if(_in === 'self') {
+            const metadata = props.getterContext?.get()?.selfMetadata;
+            return metadata === 'character' || metadata === 'place' || metadata === 'item' ? metadata : undefined;
+        }
+        if(_in === 'target') {
+            if(_target === 'character' || _target === 'character/place') return 'character';
+            if(_target === 'place' || _target === 'item') return _target;
+        }
+        return undefined;
     }
     function updateItemOps(){
         getItems =[];
@@ -224,7 +246,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         },
         getPropsIn(){
             return {
-                id:'getter-location',
+                id:inputId('getter-location'),
                 label:'In:',
                 get selected(){
                     return _in;
@@ -244,7 +266,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         },
         getPropsTarget(){
             return {
-                id:'getter-target',
+                id:inputId('getter-target'),
                 label:'Object:',
                 get selected(){
                     return _target;
@@ -265,7 +287,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         },
         getPropsSlot(){
             return {
-                id:'getter-get',
+                id:inputId('getter-get'),
                 label:'Get:',
                 get selected(){
                     return _get;
@@ -283,7 +305,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         },
         getPropsVariable(){
             return {
-                id:'getter-variable',
+                id:inputId('getter-variable'),
                 label:'Variable:',
                 get value(){
                     return _variable;
@@ -295,12 +317,16 @@ export function createGetterFormLogic(props:PropsFormGetter){
                 get suggestions(){
                     return getVariableSuggestions();
                 },
+                getSuggestions: getVariableSuggestions,
+                getTargetKind: getVariableCreationKind,
+                editor: props.getterContext?.get()?.editor,
+                stack: props.stack,
                 required:true,
             }
         },
         getPropsFallback(){
             return {
-                id:'getter-fallback',
+                id:inputId('getter-fallback'),
                 label:'Fallback:',
                 get value(){
                     return _fallback;
@@ -313,7 +339,7 @@ export function createGetterFormLogic(props:PropsFormGetter){
         },
         getPropsMetadata(){
             return {
-                id:'getter-metadata',
+                id:inputId('getter-metadata'),
                 label:'Metadata:',
                 get selected(){
                     return _variable;

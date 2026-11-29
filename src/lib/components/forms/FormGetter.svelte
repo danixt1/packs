@@ -1,10 +1,12 @@
 <script lang="ts">
-    import {InputSelect,InputText} from "$lib/components/inputs";
+    import {InputSelect, InputText} from "$lib/components/inputs";
+    import InputVariable from "$lib/components/inputs/InputVariable.svelte";
     import Form from "../Form.svelte";
     import CopyPasteData from "./CopyPasteData.svelte";
     import { createGetterFormLogic,type PropsFormGetter } from "./formGetterData.svelte";
     import { getGetterContext } from "$lib/shared/getterCtx";
 
+    // `frameId` affects DOM input IDs only; it is never written into the getter value.
     let {value = $bindable(),autoAttach = $bindable(),writeFormPropsTo=$bindable(),...props}:PropsFormGetter = $props();
     const getterContext = getGetterContext();
     let g = $derived(createGetterFormLogic({...props,
@@ -31,7 +33,7 @@
             <InputSelect {...g.getPropsMetadata()} />
         {/if}
         {#if g.isVariable()}
-            <InputText {...g.getPropsVariable()} />
+            <InputVariable {...g.getPropsVariable()} />
             <InputText {...g.getPropsFallback()} />
         {/if}
     </div>

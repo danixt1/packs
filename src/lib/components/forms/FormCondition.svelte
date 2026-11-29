@@ -52,6 +52,7 @@
     let operandValue = $state<any>();
     let activeOperand = $derived(activeEditor === 'condition' ? null : activeEditor);
     let description = $state(data.description ?? '');
+    let activeFrameId = $state('condition-inline');
 
     async function handleStackOperand(name: OperandName) {
         if (!stack) return;
@@ -62,7 +63,8 @@
         const result = await stack.push<any, any>({
             title: `Configure ${name}`,
             data: { mode: initialMode, val: currentVal },
-            render: renderOperandForm
+            render: renderOperandForm,
+            meta: { getterContext: getterContext?.get() }
         });
 
         if (result) {
@@ -76,6 +78,7 @@
             return;
         }
         activeEditor = name;
+        activeFrameId = `condition-inline-${nestedFormKey + 1}`;
         operandValue = data[name];
         operandMode = data[name] && typeof data[name] === 'object' && data[name].type === 'getter' ? 'getter' : 'value';
         nestedFormKey += 1;
@@ -152,7 +155,7 @@
 
 {#snippet renderOperandForm(frame: any)}
     {@const currentVal = frame.draft.val}
-    <GetterContextProvider value={getterContext?.get()}>
+    <GetterContextProvider value={frame.meta?.getterContext ?? getterContext?.get()}>
         <div class="operand-editor">
             <InputChoice
                 id="operand-mode"
@@ -166,6 +169,8 @@
             />
             {#if frame.draft.mode === 'getter'}
                 <FormGetter
+                    stack={stack}
+                    frameId={frame.id}
                     value={typeof currentVal === 'object' && currentVal?.type === 'getter' ? currentVal : {}}
                     onAfterSubmit={(val) => frame.resolve(val)}
                     onCancel={() => frame.cancel()}
@@ -238,6 +243,8 @@
                 {#if operandMode === 'getter'}
                     <GetterContextProvider value={getterContext?.get()}>
                         <FormGetter
+                            stack={stack}
+                            frameId={activeFrameId}
                             bind:value={operandValue}
                             bind:autoAttach={data}
                             attachTo={activeOperand}

@@ -6,3 +6,4 @@ export {default as InputSelect} from './InputSelect.svelte';
 export {default as InputChoice} from './InputChoice.svelte';
 export {default as InputNumber} from './InputNumber.svelte';
 export {default as InputSwitch} from './InputSwitch.svelte';
+export {default as InputVariable} from './InputVariable.svelte';

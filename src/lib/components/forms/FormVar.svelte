@@ -26,6 +26,8 @@
         editor?: WorldEditor;
         contextPaths?: string[];
         allowPaired?: boolean;
+        /** Prefixes rendered control IDs only; does not affect variable data or serialization. */
+        idPrefix?: string;
     }
     let {
         onCancel,
@@ -38,9 +40,11 @@
         nameSuggestions,
         editor,
         contextPaths = $bindable([]),
-        allowPaired = false
+        allowPaired = false,
+        idPrefix = ''
     }: Props = $props();
     let contextSelectionTouched = $state(false);
+    const inputId = (id:string) => idPrefix ? `${idPrefix}-${id}` : id;
 
     $effect(() => {
         const variableName = String(data.name ?? '').trim();
@@ -116,23 +120,23 @@
 </script>
 {#snippet inputs()}
     <div class="form-group">
-        <InputText id="varName" label="Name" bind:value={data.name} required autocomplete="off" suggestions={nameSuggestions}/>
-        <InputSelect id="varType" label="Type" items={[
+        <InputText id={inputId('varName')} label="Name" bind:value={data.name} required autocomplete="off" suggestions={nameSuggestions}/>
+        <InputSelect id={inputId('varType')} label="Type" items={[
             {value:'string',title:'String'},
             {value:'number',title:'Number'},
             {value:'boolean',title:'Boolean'},
         ]} bind:selected={data.type} />
         {#if allowPaired}
-            <InputSelect id="varMode" label="Storage" items={[
+            <InputSelect id={inputId('varMode')} label="Storage" items={[
                 {value:'object',title:'Object variable'},
                 {value:'paired',title:'Paired variable'},
             ]} bind:selected={data.mode} />
         {/if}
     
         {#if data.type === 'string'}
-            <InputText id="varValue" label="Value" bind:value={data.value} autocomplete="off" />
+            <InputText id={inputId('varValue')} label="Value" bind:value={data.value} autocomplete="off" />
         {:else if data.type === 'number'}
-            <BaseInput id="varValues">
+            <BaseInput id={inputId('varValues')}>
                 <table>
                     <thead>
                         <tr>
@@ -143,19 +147,19 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td><InputNumber id="varMin"  bind:value={data.min} placeholder="Min(Not set)" /></td>
-                            <td><InputNumber id="varValue" bind:value={data.value} placeholder="Actual" /></td>
-                            <td><InputNumber id="varMax" bind:value={data.max} placeholder="Max(Not set)" /></td>
+                            <td><InputNumber id={inputId('varMin')} bind:value={data.min} placeholder="Min(Not set)" /></td>
+                            <td><InputNumber id={inputId('varValue')} bind:value={data.value} placeholder="Actual" /></td>
+                            <td><InputNumber id={inputId('varMax')} bind:value={data.max} placeholder="Max(Not set)" /></td>
                         </tr>
                     </tbody>
                 </table>
             </BaseInput>
         {:else if data.type === 'boolean'}
-            <InputSwitch id="varValue" label="Activate?" bind:value={data.value} />
+            <InputSwitch id={inputId('varValue')} label="Activate?" bind:value={data.value} />
         {/if}
         {#if editor}
             <ContextMembershipInput
-                id="variable-contexts"
+                id={inputId('variable-contexts')}
                 label="Variable contexts:"
                 contexts={editor.getContexts()}
                 appliesTo="variables"

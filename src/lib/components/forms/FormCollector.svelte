@@ -44,7 +44,6 @@
 
     let fromPlaceId = $state<string | Record<string, any>>('');
     let fromGetterPlace = $state<Record<string, any>>({});
-
     $effect(() => {
         if (!value) return;
         const incoming = $state.snapshot(value) as any;
@@ -76,7 +75,8 @@
         const result = await stack.push<any, any>({
             title: 'Configure Source Getter',
             data: typeof fromPlaceId === 'object' ? fromPlaceId : {},
-            render: renderGetterPlaceForm
+            render: renderGetterPlaceForm,
+            meta: { getterContext: parentGetterContext?.get(), allowedGetters: ['self', 'target', 'world', 'runtime'] }
         });
         if (result) {
             fromPlaceId = result;
@@ -114,8 +114,11 @@
 </script>
 
 {#snippet renderGetterPlaceForm(frame: ContextFrame)}
-    <GetterContextProvider value={parentGetterContext?.get()}>
+    <GetterContextProvider value={frame.meta?.getterContext ?? parentGetterContext?.get()}>
         <FormGetter
+            allowedGetters={frame.meta?.allowedGetters}
+            stack={stack}
+            frameId={frame.id}
             bind:value={frame.draft}
             onCancel={() => frame.cancel()}
             onAfterSubmit={(val) => frame.resolve(val)}

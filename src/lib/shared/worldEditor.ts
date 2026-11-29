@@ -1,9 +1,17 @@
 import type { ActionDeclaration, Character, Collector, ConditionalList, ConditionExists, ConditionIsValid, ConditionRelational, DialogueTree, Display, EffectFomAction, EffectInterrupt, Item, Place, ProcedureDeclaration, TextTemplate, VariableDeclarator, VariableModify, VariableToGet, World } from "$lib/types/data/declarative";
 import { loadWorld as loadStoredWorld } from './gameStorage';
 import type { ContextEditing, Editor, LabelInfo } from "$lib/types/data/editor";
+import { notifyWorldEditorVariablesChanged } from './worldEditorVariableEvents';
 let currentEditor:null|WorldEditor = null;
 
 export type targetsWithVar = 'character'|'temp'|'self'|'place'|'item'|'world'|'parameter'
+export type VariableCreationTargetKind = 'character'|'character/place'|'place'|'item'|'world';
+export interface VariableCreationTarget {
+    id: string;
+    name: string;
+    title: string;
+    variableNames: string[];
+}
 export type ContextObjectType = 'character'|'item'|'place'|'action'|'dialogue'|'text-template'|'procedure';
 
 type VarRelation = ({
@@ -520,6 +528,96 @@ export class WorldEditor {
 
     public getWorldVars():VariableDeclarator[]{
         return this.worldVars;
+    }
+
+    /** Resolve objects that can receive a persistent variable for this getter scope. */
+    public getVariableCreationTargets(kind:VariableCreationTargetKind):VariableCreationTarget[]{
+        if(kind === 'world'){
+            return [{
+                id: 'world:root',
+                name: this.worldName,
+                title: `World (${this.worldName})`,
+                variableNames: this.worldVars.map(variable => variable.name)
+            }];
+        }
+
+        const objectKind = kind === 'character/place' ? 'place' : kind;
+        const objects = objectKind === 'character'
+            ? this.getCharacters().map(({ id }) => this.characters[id])
+            : objectKind === 'place'
+                ? this.getPlaces().map(({ id }) => this.places[id])
+                : this.getItems().map(({ id }) => this.items[id]);
+
+        const variableTargetKind = kind === 'character/place' ? 'place' : kind;
+
+        return objects.filter((object): object is NonNullable<typeof object> => Boolean(object)).map(object => ({
+            id: variableTargetKind === 'character' ? `char:${object.id}` : `${variableTargetKind}:${object.id}`,
+            name: object.name,
+            title: `${object.name} (${object.id})`,
+            variableNames: object.vars.map(variable => variable.name)
+        }));
+    }
+
+    /**
+     * Add one variable draft to selected eligible objects. Existing declarations are
+     * left intact and reported as skipped. The selection is validated before mutation.
+     */
+    public createVariableOnTargets(
+        variable:VariableDeclarator,
+        kind:VariableCreationTargetKind,
+        targetIds:string[],
+        contextPaths:string[] = []
+    ):{created:string[];skipped:string[]}{
+        const name = String(variable.name ?? '').trim();
+        if(!name || name.includes(' ')){
+            throw new Error('Variable name cannot be empty or contain spaces');
+        }
+        if(variable.mode === 'paired' && kind !== 'character'){
+            throw new Error('Paired variables can only be created on characters');
+        }
+
+        const availableTargets = new Map(this.getVariableCreationTargets(kind).map(target => [target.id, target]));
+        const selectedIds = [...new Set(targetIds)];
+        if(!selectedIds.length || selectedIds.some(id => !availableTargets.has(id))){
+            throw new Error('One or more selected targets are not available in the current context');
+        }
+
+        const selectedTargets = selectedIds.map(id => availableTargets.get(id)!);
+        const duplicateTargets = selectedTargets.filter(target => target.variableNames.includes(name));
+        const targetsToCreate = selectedTargets.filter(target => !target.variableNames.includes(name));
+        const targetObjects = new Map<string, CharacterEditor|PlaceEditor|ItemEditor>();
+        if(kind !== 'world'){
+            for(const target of targetsToCreate){
+                const object = this.getObject(target.id) as CharacterEditor|PlaceEditor|ItemEditor|undefined;
+                if(!object){
+                    throw new Error('One or more selected targets are not available in the current context');
+                }
+                targetObjects.set(target.id, object);
+            }
+        }
+        const variableData = structuredClone({ ...variable, name }) as VariableDeclarator;
+        const created:string[] = [];
+        const skipped:string[] = duplicateTargets.map(target => target.id);
+
+        for(const target of targetsToCreate){
+            if(kind === 'world'){
+                this.setWorldVars([...this.worldVars, structuredClone(variableData)]);
+            }else{
+                const currentObject = targetObjects.get(target.id)!;
+                const updatedObject = structuredClone(currentObject);
+                const attachedVariable = structuredClone(variableData);
+                if(kind === 'character/place' && attachedVariable.mode === 'paired') delete attachedVariable.mode;
+                updatedObject.vars = [...(updatedObject.vars ?? []), attachedVariable];
+                this.updateObjectWithOid(target.id, updatedObject);
+            }
+            created.push(target.id);
+        }
+
+        if(created.length){
+            this.setVariableContexts(name, contextPaths);
+            notifyWorldEditorVariablesChanged(this.worldId ?? this.worldName);
+        }
+        return { created, skipped };
     }
 
     public setWorldVars(variables:VariableDeclarator[]):void{

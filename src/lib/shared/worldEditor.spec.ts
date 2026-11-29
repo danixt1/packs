@@ -332,6 +332,71 @@ it('leaves objects and variables unchanged when no contexts are selected', () =>
     ]);
 });
 
+it('creates a variable on selected context-eligible characters and skips existing declarations', () => {
+    const world = buildBlankWorld();
+    world.characters.push(
+        { id: 'alice', name: 'Alice', controlledByPlayer: false, vars: [{ name: 'energy', type: 'number', value: 10 }] },
+        { id: 'bob', name: 'Bob', controlledByPlayer: false, vars: [] },
+        { id: 'carol', name: 'Carol', controlledByPlayer: false, vars: [] }
+    );
+    world.editor = {
+        ctxs: [{
+            name: 'party', description: '', parent: null, varsAllowed: [],
+            objectsInCtx: { character: ['Alice', 'Bob'] }
+        }]
+    };
+    const editor = new WorldEditor(world);
+    editor.setCurrentContexts(editor.getContexts());
+
+    expect(editor.getVariableCreationTargets('character').map(({ id }) => id)).toEqual(['char:alice', 'char:bob']);
+
+    const result = editor.createVariableOnTargets(
+        { name: 'energy', type: 'number', value: 0 },
+        'character',
+        ['char:alice', 'char:bob'],
+        []
+    );
+
+    expect(result).toEqual({ created: ['char:bob'], skipped: ['char:alice'] });
+    expect(Object.fromEntries(editor.toWorld().characters.map(({ id, vars }) => [
+        id,
+        vars.map(({ name, value }) => [name, value])
+    ]))).toEqual({
+        alice: [['energy', 10]],
+        bob: [['energy', 0]],
+        carol: []
+    });
+});
+
+it('creates global world variables and records their context membership', () => {
+    const editor = new WorldEditor(buildBlankWorld());
+    editor.addContext({ name: 'shared', description: '', parent: null, appliesTo: 'variables', varsAllowed: [], objectsInCtx: {} });
+
+    const result = editor.createVariableOnTargets(
+        { name: 'chapter', type: 'string', value: 'one' },
+        'world',
+        ['world:root'],
+        ['shared']
+    );
+
+    expect(result).toEqual({ created: ['world:root'], skipped: [] });
+    expect(editor.getWorldVars()).toEqual([expect.objectContaining({ name: 'chapter', type: 'string', value: 'one' })]);
+    expect(editor.getVariableContexts('chapter')).toEqual(['shared']);
+});
+
+it('rejects invalid targets before modifying any selected object', () => {
+    const editor = new WorldEditor(buildBlankWorld());
+    editor.addCharacter({ id: 'alice', name: 'Alice', controlledByPlayer: false, vars: [] });
+
+    expect(() => editor.createVariableOnTargets(
+        { name: 'energy', type: 'number', value: 0 },
+        'character',
+        ['alice', 'missing'],
+        []
+    )).toThrow('One or more selected targets are not available');
+    expect(editor.getCharacters(true)[0].vars).toEqual([]);
+});
+
 it('filters objects and variables by selected contexts and their descendants', () => {
     const world = buildBlankWorld();
     world.characters.push(
