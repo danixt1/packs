@@ -97,8 +97,8 @@
 <style>
     .context-selector {
         padding: 0.35rem clamp(1rem, 3vw, 2rem);
-        border-bottom: 1px solid var(--border-subtle);
-        background: rgba(18, 20, 25, 0.32);
+        border-bottom: 1px solid var(--border-default);
+        background: var(--bg-panel);
     }
 
     .selector-toggle {
@@ -149,11 +149,11 @@
     .selection-more {
         max-width: 14rem;
         overflow: hidden;
-        padding: 0.12rem 0.4rem;
-        border: 1px solid var(--border-subtle);
+        padding: 0.12rem 0.45rem;
+        border: 1px solid var(--border-default);
         border-radius: 999px;
-        background: var(--bg-button);
-        color: var(--color-accent-light);
+        background: var(--bg-card);
+        color: var(--color-text-bright);
         font-size: 0.75rem;
         text-overflow: ellipsis;
         white-space: nowrap;

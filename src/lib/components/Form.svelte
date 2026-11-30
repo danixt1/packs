@@ -58,15 +58,34 @@
         display: flex;
         justify-content: flex-end;
         gap: 0.5rem;
-        padding: 1rem;
-        border-top: var(--border-subtle) 1px solid;
+        padding: 0.85rem 1rem;
+        border-top: 1px solid var(--border-default);
+        background: var(--bg-card);
     }
     button {
         background-color: var(--bg-button);
         color: var(--color-text);
-        border: var(--border-subtle) 1px solid;
-        border-radius: 4px;
-        padding: 0.5rem 1rem;
-        transition: background-color 0.2s, border-color 0.2s;
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        padding: 0.45rem 0.95rem;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+    button:hover {
+        background-color: var(--bg-card-hover);
+        border-color: var(--border-strong);
+    }
+    button[type="submit"] {
+        background-color: var(--color-accent-bg);
+        border-color: var(--color-accent-border);
+        color: var(--color-text-bright);
+        font-weight: 600;
+    }
+    button[type="submit"]:hover {
+        background-color: var(--color-accent);
+        border-color: var(--color-accent);
+        color: #090b0e;
     }
 </style>

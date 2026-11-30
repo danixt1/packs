@@ -117,30 +117,29 @@
 	.tabs button,
 	.mobile-actions-button {
 		min-height: 2.0rem;
-		border: 1px solid rgba(236, 211, 167, 0.2);
+		border: 1px solid var(--border-default);
 		border-radius: 6px;
-		background: rgba(255, 255, 255, 0.06);
-		color: #f7ead6;
+		background: var(--bg-button);
+		color: var(--color-text);
 		padding: 0.55rem 0.8rem;
 		cursor: pointer;
 		transition:
-			background 160ms ease,
-			border-color 160ms ease,
-			transform 160ms ease;
+			background 140ms ease,
+			border-color 140ms ease;
 	}
 
 	.tabs button:hover,
 	.tabs button.active,
 	.mobile-actions-button:hover {
-		border-color: rgba(215, 177, 115, 0.76);
-		background: rgba(215, 177, 115, 0.16);
-		transform: translateY(-1px);
+		border-color: var(--color-accent);
+		background: var(--color-accent-bg);
+		color: var(--color-text-bright);
 	}
 
 	.info-card p,
 	.empty-state p:last-child {
 		margin-bottom: 0;
-		color: #c9c0b4;
+		color: var(--color-accent-dim);
 		line-height: 1.55;
 	}
 	.bottom-content {
@@ -162,9 +161,9 @@
 	}
 	.info-card,
 	.empty-state {
-		border: 1px solid rgba(236, 211, 167, 0.14);
+		border: 1px solid var(--border-default);
 		border-radius: 8px;
-		background: rgba(255, 255, 255, 0.05);
+		background: var(--bg-panel);
 		padding: 0.9rem;
 	}
 
@@ -174,8 +173,8 @@
 	}
 
 	.player-card {
-		border-color: rgba(215, 177, 115, 0.72);
-		background: rgba(215, 177, 115, 0.12);
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-bg-subtle);
 	}
 
 	.number-block {
@@ -189,25 +188,25 @@
 	}
 	.number-block span,
 	.info-card > span {
-		color: #c9c0b4;
+		color: var(--color-accent-dim);
 		font-size: 0.82rem;
 	}
 
 	.number-block strong {
-		color: #f8d89d;
+		color: var(--color-text-bright);
 	}
 
 	.number-track {
 		height: 0.45rem;
 		overflow: hidden;
 		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.12);
+		background: var(--bg-button);
 	}
 
 	.number-fill {
 		height: 100%;
 		border-radius: inherit;
-		background: linear-gradient(90deg, #5cc985, #d7b173);
+		background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
 	}
 
 	@media (max-width: 780px) {

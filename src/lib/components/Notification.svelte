@@ -36,17 +36,17 @@
         gap: 0.75rem;
         padding: 0.875rem 1.25rem;
         border-radius: 0.5rem;
-        background: var(--bg-panel-solid, #12141a);
-        border: 1px solid var(--border-default, rgba(236, 211, 167, 0.18));
+        background: var(--bg-panel-solid);
+        border: 1px solid var(--border-default);
         box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
         font-size: 0.9rem;
         max-width: calc(100vw - 2rem);
         animation: slideIn 0.3s ease-out;
     }
 
-    .popup-message.error { border-color: #e05555; }
-    .popup-message.info { border-color: #5599e0; }
-    .popup-message.success { border-color: #55e075; }
+    .popup-message.error { border-color: var(--color-danger); }
+    .popup-message.info { border-color: var(--color-accent); }
+    .popup-message.success { border-color: var(--color-success); }
 
     .icon {
         display: flex;
@@ -57,17 +57,17 @@
         width: 1.25rem;
         height: 1.25rem;
     }
-    .popup-message.error .icon :global(svg) { color: #e05555; }
-    .popup-message.info .icon :global(svg) { color: #5599e0; }
-    .popup-message.success .icon :global(svg) { color: #55e075; }
+    .popup-message.error .icon :global(svg) { color: var(--color-danger); }
+    .popup-message.info .icon :global(svg) { color: var(--color-accent); }
+    .popup-message.success .icon :global(svg) { color: var(--color-success); }
 
-    .message { color: var(--color-text-bright, #f8d89d); font-weight: 500; }
-    .additional { color: var(--color-text, #f3eee5); opacity: 0.8; font-size: 0.85em; }
+    .message { color: var(--color-text-bright); font-weight: 500; }
+    .additional { color: var(--color-text); opacity: 0.8; font-size: 0.85em; }
 
     .close {
         background: none;
         border: none;
-        color: var(--color-text, #f3eee5);
+        color: var(--color-text);
         font-size: 1.25rem;
         cursor: pointer;
         padding: 0 0.25rem;

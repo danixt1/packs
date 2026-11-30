@@ -102,23 +102,21 @@
 	.menu-actions button,
 	.menu-toggle {
 		min-height: 2.5rem;
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-default);
 		border-radius: 6px;
 		background: var(--bg-button);
-		color: var(--color-accent-light);
+		color: var(--color-text);
 		padding: 0.55rem 0.8rem;
 		cursor: pointer;
 		transition:
-			background 160ms ease,
-			border-color 160ms ease,
-			transform 160ms ease;
+			background 140ms ease,
+			border-color 140ms ease;
 	}
 
 	.menu-actions button:hover,
 	.menu-toggle:hover {
-		border-color: rgba(215, 177, 115, 0.76);
+		border-color: var(--color-accent);
 		background: var(--bg-card-hover);
-		transform: translateY(-1px);
 	}
 
 	@media (max-width: 780px) {

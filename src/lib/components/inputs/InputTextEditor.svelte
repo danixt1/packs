@@ -205,19 +205,19 @@ import { Decoration, EditorView, MatchDecorator, ViewPlugin, keymap, type Decora
 					if (update.docChanged) value = update.state.doc.toString();
 				}),
 				EditorView.theme({
-					'&': { width: '100%', minHeight: '5.5rem', color: 'var(--text-color, #eee)', backgroundColor: 'var(--input-background, #151515)' },
+					'&': { width: '100%', minHeight: '5.5rem', color: 'var(--color-text)', backgroundColor: 'var(--bg-input)' },
 					'.cm-content': { minHeight: '4.6rem', padding: '.55rem', fontFamily: 'inherit' },
 					'.cm-line': { padding: '0' },
 					'.cm-activeLine, .cm-activeLineGutter': { backgroundColor: 'transparent' },
 					'.cm-variable-interpolation': { color: 'var(--color-accent)', fontWeight: '700', textDecoration: 'underline', textDecorationColor: 'var(--color-accent)', textUnderlineOffset: '2px' },
-					'&.cm-focused': { outline: '2px solid var(--accent-color, #6d9eff)', outlineOffset: '1px' },
-					'.cm-tooltip': { zIndex: '1000', color: '#f4f6f8', backgroundColor: '#20242a', border: '1px solid #657180', boxShadow: '0 3px 12px #0009' },
-					'.cm-tooltip-lint .cm-diagnosticText': { color: '#f4f6f8', fontSize: '0.9rem', lineHeight: '1.4' },
+					'&.cm-focused': { borderColor: 'var(--color-accent)', boxShadow: '0 0 0 2px var(--color-accent-bg)', outline: 'none' },
+					'.cm-tooltip': { zIndex: '1000', color: 'var(--color-text)', backgroundColor: 'var(--bg-panel-solid)', border: '1px solid var(--border-default)', boxShadow: '0 4px 14px rgba(0, 0, 0, 0.5)' },
+					'.cm-tooltip-lint .cm-diagnosticText': { color: 'var(--color-text)', fontSize: '0.9rem', lineHeight: '1.4' },
 					'.cm-tooltip-lint .cm-diagnostic': { padding: '.45rem .65rem' },
-					'.cm-tooltip-autocomplete ul li': { color: '#f4f6f8', padding: '.25rem .5rem' },
-					'.cm-tooltip-autocomplete ul li[aria-selected]': { color: '#fff', backgroundColor: '#245ea8' },
-					'.cm-lintRange-error': { backgroundColor: '#ff5a5a22', textDecoration: 'underline wavy #ff7777' },
-					'.cm-lintRange-hint': { backgroundColor: '#e4b64e22', textDecoration: 'underline dotted #f0c760' }
+					'.cm-tooltip-autocomplete ul li': { color: 'var(--color-text)', padding: '.25rem .5rem' },
+					'.cm-tooltip-autocomplete ul li[aria-selected]': { color: 'var(--color-text-bright)', backgroundColor: 'var(--color-accent-bg)' },
+					'.cm-lintRange-error': { backgroundColor: 'rgba(248, 113, 113, 0.15)', textDecoration: 'underline wavy #f87171' },
+					'.cm-lintRange-hint': { backgroundColor: 'rgba(79, 163, 255, 0.15)', textDecoration: 'underline dotted #4fa3ff' }
 				}, { dark: true })
 			]
 		});
@@ -240,8 +240,8 @@ import { Decoration, EditorView, MatchDecorator, ViewPlugin, keymap, type Decora
 <style>
 	.editor-shell :global(.cm-editor) {
 		box-sizing: border-box;
-		border: 1px solid var(--border-color, #555);
-		border-radius: 0.35rem;
+		border: 1px solid var(--border-default);
+		border-radius: 6px;
 	}
 	.editor-shell :global(.cm-scroller) { overflow: auto; }
 	.editor-shell :global(.cm-tooltip-autocomplete) { max-height: 14rem; }

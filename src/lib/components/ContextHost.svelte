@@ -143,7 +143,7 @@
     .crumb-link {
         background: none;
         border: none;
-        color: var(--color-accent, #4aa3df);
+        color: var(--color-accent);
         cursor: pointer;
         padding: 0;
         font: inherit;
@@ -151,16 +151,16 @@
     }
 
     .crumb-link:hover {
-        opacity: 0.8;
+        color: var(--color-accent-light);
     }
 
     .crumb-current {
-        color: var(--color-text, #fff);
+        color: var(--color-text-bright);
         font-weight: 600;
     }
 
     .crumb-separator {
-        color: var(--border-subtle, #888);
+        color: var(--color-accent-dim);
         user-select: none;
     }
 

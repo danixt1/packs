@@ -18,17 +18,24 @@ aria-label="action">
 		display: grid;
 		gap: 0.35rem;
 		width: 100%;
-		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
-		background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-		color: var(--color-accent-light);
-		padding: 0.9rem;
+		border: 1px solid var(--border-default);
+		border-radius: 6px;
+		background: var(--bg-card);
+		color: var(--color-text-bright);
+		padding: 0.85rem;
 		text-align: left;
 		cursor: pointer;
+		transition: background-color 140ms ease, border-color 140ms ease;
 	}
 
-	.action-card:hover {
-		border-color: rgba(215, 177, 115, 0.78);
+	.action-card:hover:not(:disabled) {
+		border-color: var(--color-accent);
+		background: var(--bg-card-hover);
+	}
+
+	.action-card:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
 	}
 
 	.action-card span {

@@ -65,23 +65,30 @@
     .card-label {
         display: flex;
         flex-direction: column;
-        background: var(--bg-panel-solid);
+        background: var(--bg-input);
         border: 1px solid var(--border-default);
-        border-radius: 15px;
+        border-radius: 6px;
         cursor: pointer;
         user-select: none;
-        transition: all 0.2s ease-in-out;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
         padding: 6px 10px;
+        font-size: 0.88rem;
+    }
+    .card-label:hover:not(.disabled):not(.selected) {
+        background: var(--bg-card-hover);
+        border-color: var(--border-strong);
+    }
+    .card-label:focus-within {
+        box-shadow: 0 0 0 2px var(--color-accent-bg);
+        border-color: var(--color-accent);
     }
     .disabled{
         color: var(--color-accent-dim);
+        opacity: 0.6;
     }
-        .card-label.selected {
-      background-color: var(--bg-card-hover);
-    }
-
     .card-label.selected {
-        color: var(--color-text)
+        background-color: var(--color-accent-bg);
+        border-color: var(--color-accent);
+        color: var(--color-text-bright);
     }
 </style>

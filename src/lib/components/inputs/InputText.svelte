@@ -180,26 +180,27 @@
         overflow-y: auto;
         overscroll-behavior: contain;
         list-style: none;
-        border: 1px solid var(--border-strong);
+        border: 1px solid var(--border-default);
         border-radius: 6px;
-        background: var(--bg-panel-solid, #12141a);
-        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.35);
+        background: var(--bg-panel-solid);
+        box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45);
     }
 
     .suggestion-option {
         display: flex;
-        min-height: 44px;
+        min-height: 38px;
         box-sizing: border-box;
         align-items: center;
-        padding: 0.65rem 0.75rem;
+        padding: 0.5rem 0.75rem;
         border-radius: 4px;
-        color: var(--color-text, inherit);
+        color: var(--color-text);
         cursor: pointer;
         touch-action: manipulation;
     }
 
     .suggestion-option:hover,
     .suggestion-option.active {
-        background: var(--bg-card-hover, rgba(215, 177, 115, 0.16));
+        background: var(--color-accent-bg);
+        color: var(--color-text-bright);
     }
 </style>

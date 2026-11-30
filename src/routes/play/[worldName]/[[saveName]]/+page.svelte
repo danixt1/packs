@@ -628,16 +628,17 @@
 	}
 
 	.dialog-actions .confirm-button {
-		border-color: var(--border-strong);
-		background: rgba(215, 177, 115, 0.16);
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-bg);
 		color: var(--color-text-bright);
+		font-weight: 600;
 	}
 
 	.compatibility-warning {
 		margin: 0.75rem clamp(1rem, 3vw, 2rem) 0;
-		border: 1px solid rgba(215, 177, 115, 0.45);
+		border: 1px solid var(--color-accent-border);
 		border-radius: 0.45rem;
-		background: rgba(215, 177, 115, 0.1);
+		background: var(--color-accent-bg-subtle);
 		color: var(--color-text-bright);
 		padding: 0.65rem 0.8rem;
 		font-size: 0.9rem;

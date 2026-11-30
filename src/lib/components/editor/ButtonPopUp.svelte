@@ -15,21 +15,24 @@
     }
     button{
         width: 100%;
-        height: 34px;
+        height: 36px;
         margin-right: 5px;
         background-color: var(--bg-button);
         color: var(--color-text);
-        border: var(--border-subtle) 1px solid;
-        border-radius: 4px;
-        padding: 0.25rem 0.5rem;
-        transition: background-color 0.2s, border-color 0.2s;
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        padding: 0.35rem 0.75rem;
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
     }
     button:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: 2px;
     }
-    button:hover {
+    button:hover:not(:disabled) {
         background-color: var(--bg-card-hover);
+        border-color: var(--color-accent);
     }
     
 </style>

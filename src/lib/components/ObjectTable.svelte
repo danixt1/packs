@@ -134,11 +134,9 @@
 </table>
 <style>
     .warn-red{
-        background-color: red;
-
-    }
-    .warn-red{
-        background-color: red !important;
+        background-color: var(--color-danger-bg) !important;
+        border-color: var(--color-danger-border) !important;
+        color: var(--color-danger) !important;
     }
     table {
         width: 100%;
@@ -148,34 +146,51 @@
         margin-right: 5px;
         background-color: var(--bg-button);
         color: var(--color-text);
-        border: var(--border-subtle) 1px solid;
-        border-radius: 4px;
-        padding: 0.25rem 0.5rem;
-        transition: background-color 0.2s, border-color 0.2s;
+        border: 1px solid var(--border-default);
+        border-radius: 5px;
+        padding: 0.28rem 0.6rem;
+        font: inherit;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: background-color 0.15s, border-color 0.15s;
     }
     button:hover {
         background-color: var(--bg-card-hover);
         border-color: var(--color-accent);
     }
+    button:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
     .actions-column {
-        width: 120px;
+        width: 130px;
     }
     thead th {
         text-align: left;
-        padding: 0.5rem;
-        border-bottom: var(--border-subtle) 2px solid;
-        font-size: 16px;
+        padding: 0.6rem 0.65rem;
+        border-bottom: 1px solid var(--border-default);
+        background: var(--bg-card);
+        color: var(--color-accent-dim);
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        cursor: pointer;
+        user-select: none;
+    }
+    thead th.actions-column {
+        cursor: default;
     }
     tbody td {
-        padding: 0.5rem;
-        border-bottom: var(--border-subtle) 1px solid;
-        font-size: 14px;
+        padding: 0.55rem 0.65rem;
+        border-bottom: 1px solid var(--border-subtle);
+        font-size: 0.88rem;
     }
     tbody tr {
-        transition: background-color 0.2s;
+        transition: background-color 0.15s;
     }
     tbody tr:hover {
-        background-color: var(--bg-card-hover);
+        background-color: var(--bg-card);
     }
 
     @media (max-width: 640px) {

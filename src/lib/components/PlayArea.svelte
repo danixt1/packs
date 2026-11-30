@@ -74,8 +74,6 @@
 	.dialog-panel {
 		border: 1px solid var(--border-default);
 		background: var(--bg-panel);
-		box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.24);
-		backdrop-filter: blur(16px);
 	}
 	.eyebrow {
 		margin: 0 0 0.25rem;
@@ -175,12 +173,18 @@
 
 	.dialogue-choices button {
 		min-height: 2.35rem;
-		border: 1px solid var(--border-strong);
+		border: 1px solid var(--color-accent-border);
 		border-radius: 6px;
-		background: rgba(215, 177, 115, 0.14);
-		color: var(--color-accent-light);
+		background: var(--color-accent-bg);
+		color: var(--color-text-bright);
 		padding: 0.5rem 0.75rem;
 		cursor: pointer;
+		transition: background-color 140ms ease, border-color 140ms ease;
+	}
+
+	.dialogue-choices button:hover {
+		background: var(--bg-card-hover);
+		border-color: var(--color-accent);
 	}
 	@media(max-width: 780px){
 

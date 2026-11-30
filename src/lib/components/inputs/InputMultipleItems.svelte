@@ -107,14 +107,14 @@
     .search-input {
         box-sizing: border-box;
         width: 100%;
-        height: 2rem;
+        height: 2.1rem;
         padding: 0.35rem 0.65rem 0.35rem 2rem;
-        border: 1px solid var(--border-subtle);
-        border-radius: 999px;
-        background: rgba(7, 9, 12, 0.3);
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        background: var(--bg-input);
         color: var(--color-text);
         font: inherit;
-        font-size: 0.82rem;
+        font-size: 0.85rem;
         transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
     }
     .search-input::placeholder {
@@ -123,14 +123,17 @@
     }
     .search-input:focus-visible {
         border-color: var(--color-accent);
-        background: var(--bg-panel-solid);
+        background: var(--bg-input);
         outline: none;
-        box-shadow: 0 0 0 2px rgba(215, 177, 115, 0.2);
+        box-shadow: 0 0 0 2px var(--color-accent-bg);
     }
     .parent{
-        border: 1px solid var(--border-strong);
-        background-color: var(--bg-dialog);
+        border: 1px solid var(--border-default);
+        border-radius: 4px;
+        padding: 0 0.3rem;
+        background-color: var(--bg-card);
         color: var(--color-accent);
+        font-size: 0.78rem;
     }
     .item-list{
         margin-top: 5px;

@@ -77,8 +77,12 @@
             </div>
         </header>
         <nav id="editor-navigation" class="items-bar" aria-label="World editor sections">
-            {#each menus as menu}
-                <button onclick={() => goto("#/editor/"+page.params.worldName+"/"+menu.name)} class="item-button">
+            {#each menus as menu (menu.name)}
+                {@const isActive = page.route.id === (menu.name ? `/editor/[worldName]/${menu.name}` : '/editor/[worldName]')}
+                <button
+                    onclick={() => goto("#/editor/"+page.params.worldName+"/"+menu.name)}
+                    class={['item-button', { active: isActive }]}
+                >
                     {menu.display}
                 </button>
             {/each}
@@ -99,14 +103,15 @@
     }
     .editor-chrome{
         position:relative;
+        background:var(--bg-panel);
     }
     .editor-header{
         display:flex;
         align-items:center;
         justify-content:space-between;
         gap:1rem;
-        padding:1rem clamp(1rem, 3vw, 2rem);
-        border-bottom:1px solid var(--border-subtle);
+        padding:0.85rem clamp(1rem, 3vw, 2rem);
+        border-bottom:1px solid var(--border-default);
     }
     .editor-header h1,
     .editor-header p{
@@ -114,6 +119,7 @@
     }
     .editor-header h1{
         font-size:clamp(1rem, 2vw, 1.35rem);
+        color:var(--color-text-bright);
     }
     .eyebrow{
         margin-bottom:0.25rem !important;
@@ -124,18 +130,21 @@
         text-transform:uppercase;
     }
     .main-menu-button{
-        min-height:2.4rem;
-        border:1px solid var(--border-subtle);
+        min-height:2.25rem;
+        border:1px solid var(--border-default);
         border-radius:6px;
         background:var(--bg-button);
-        color:var(--color-accent-light);
-        padding:0.5rem 0.8rem;
+        color:var(--color-text);
+        padding:0.45rem 0.8rem;
         font:inherit;
+        font-size:0.88rem;
         cursor:pointer;
+        transition:background 140ms ease, border-color 140ms ease;
     }
     .main-menu-button:hover{
-        border-color:var(--border-strong);
+        border-color:var(--color-accent);
         background:var(--bg-card-hover);
+        color:var(--color-text-bright);
     }
     .header-actions{
         display:flex;
@@ -147,9 +156,10 @@
         display:flex;
         flex-direction:row;
         flex-wrap:wrap;
-        border-bottom:1px solid var(--border-subtle);
-        padding:8px;
-        gap:2px;
+        border-bottom:1px solid var(--border-default);
+        background:var(--bg-panel-solid);
+        padding:0.35rem clamp(0.75rem, 2.5vw, 1.5rem);
+        gap:0.25rem;
     }
     main{
         flex:1;
@@ -164,21 +174,27 @@
         flex-direction:row;
         align-items:center;
         justify-content:flex-start;
-        padding:10px 16px;
-        border:none;
-        border-left: 3px solid transparent;
-        background-color: transparent;
-        color: var(--color-accent-light);
-        font-size:14px;
+        padding:0.5rem 0.9rem;
+        border:1px solid transparent;
+        border-bottom:2px solid transparent;
+        background-color:transparent;
+        color:var(--color-accent-dim);
+        font:inherit;
+        font-size:0.88rem;
+        font-weight:500;
         cursor:pointer;
-        transition: all 0.2s ease;
-        margin: 0 4px;
-        border-radius: 4px 0 0 4px;
+        transition:background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        border-radius:6px;
     }
     .item-button:hover{
         background-color:var(--bg-card-hover);
-        border-left-color:var(--color-accent);
         color:var(--color-text-bright);
+    }
+    .item-button.active{
+        background-color:var(--color-accent-bg);
+        border-color:var(--color-accent-border);
+        color:var(--color-text-bright);
+        font-weight:600;
     }
     .item-button:active{
         background-color:var(--bg-button);

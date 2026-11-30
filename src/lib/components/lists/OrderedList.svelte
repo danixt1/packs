@@ -160,18 +160,18 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        padding: 0.35rem 0.5rem;
-        border: 1px solid var(--border-subtle);
-        border-radius: 4px;
-        background: var(--bg-panel-solid);
-        transition: background-color 0.2s, border-color 0.2s;
+        padding: 0.4rem 0.6rem;
+        border: 1px solid var(--border-default);
+        border-radius: 5px;
+        background: var(--bg-input);
+        transition: background-color 0.15s, border-color 0.15s;
     }
     .item.dragging {
         opacity: 0.5;
     }
     .item.over {
         border-color: var(--color-accent);
-        background-color: var(--bg-card-hover);
+        background-color: var(--color-accent-bg);
     }
     .grip {
         cursor: grab;
@@ -190,10 +190,11 @@
     button {
         background-color: var(--bg-button);
         color: var(--color-text);
-        border: var(--border-subtle) 1px solid;
+        border: 1px solid var(--border-default);
         border-radius: 4px;
-        padding: 0.15rem 0.45rem;
+        padding: 0.2rem 0.5rem;
         cursor: pointer;
+        font: inherit;
         font-size: 0.8rem;
     }
     button:hover {

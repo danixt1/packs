@@ -35,34 +35,40 @@
 <style>
     .switch {
         position: relative;
-        width: 48px;
-        height: 26px;
+        width: 46px;
+        height: 24px;
         border-radius: 999px;
         border: 1px solid var(--border-default);
-        background: var(--bg-panel-solid);
+        background: var(--bg-input);
         cursor: pointer;
         padding: 0;
-        transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .switch:focus-visible {
+        outline: none;
+        border-color: var(--color-accent);
+        box-shadow: 0 0 0 2px var(--color-accent-bg);
     }
 
     .switch.on {
-        background: var(--bg-card-hover);
-        border-color: var(--border-strong);
+        background: var(--color-accent);
+        border-color: var(--color-accent);
     }
 
     .thumb {
         position: absolute;
-        top: 3px;
-        left: 3px;
+        top: 2px;
+        left: 2px;
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: var(--color-text);
-        transition: transform 0.2s ease-in-out;
+        background: var(--color-text-bright);
+        transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .switch.on .thumb {
         transform: translateX(22px);
+        background: #090b0e;
     }
 </style>

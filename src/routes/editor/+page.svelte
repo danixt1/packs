@@ -164,7 +164,6 @@
 		border: 1px solid var(--border-default);
 		border-radius: 0.75rem;
 		background: var(--bg-panel);
-		box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.24);
 	}
 
 	.worlds-list {
@@ -192,13 +191,13 @@
 	.submit-world-button,
 	.cancel-button,
 	.form-close {
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-default);
 		border-radius: 6px;
 		background: var(--bg-button);
-		color: var(--color-accent-light);
+		color: var(--color-text);
 		font: inherit;
 		cursor: pointer;
-		transition: background 160ms ease, border-color 160ms ease;
+		transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 	}
 
 	.create-world-button,
@@ -209,32 +208,34 @@
 	}
 
 	.create-world-button {
-		border-color: var(--border-strong);
-		background: rgba(215, 177, 115, 0.14);
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-bg);
+		color: var(--color-text-bright);
+		font-weight: 600;
 	}
 
 	.create-world-button:hover,
 	.submit-world-button:hover,
 	.cancel-button:hover,
 	.form-close:hover {
-		border-color: var(--border-strong);
+		border-color: var(--color-accent);
 		background: var(--bg-card-hover);
 	}
 
 	.main-menu-button {
 		flex-shrink: 0;
 		min-height: 2.4rem;
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-default);
 		border-radius: 6px;
 		background: var(--bg-button);
-		color: var(--color-accent-light);
+		color: var(--color-text);
 		padding: 0.5rem 0.8rem;
 		font: inherit;
 		cursor: pointer;
 	}
 
 	.main-menu-button:hover {
-		border-color: var(--border-strong);
+		border-color: var(--color-accent);
 		background: var(--bg-card-hover);
 	}
 
@@ -242,9 +243,10 @@
 		display: grid;
 		gap: 0.55rem;
 		margin: 0 0 0.75rem;
-		border: 1px solid var(--border-strong);
-		border-radius: 0.75rem;
-		background: rgba(215, 177, 115, 0.07);
+		border: 1px solid var(--border-default);
+		border-left: 3px solid var(--color-accent);
+		border-radius: 0.5rem;
+		background: var(--bg-card);
 		padding: 1rem;
 	}
 
@@ -298,7 +300,7 @@
 
 	.form-error {
 		margin: 0;
-		color: #f1a29a;
+		color: var(--color-danger);
 		font-size: 0.9rem;
 	}
 
@@ -307,14 +309,16 @@
 	}
 
 	.submit-world-button {
-		border-color: var(--border-strong);
+		border-color: var(--color-accent);
 		background: var(--color-accent);
-		color: #211a11;
+		color: #090b0e;
 		font-weight: 700;
 	}
 
 	.submit-world-button:hover {
-		background: var(--color-text-bright);
+		background: var(--color-accent-light);
+		border-color: var(--color-accent-light);
+		color: #090b0e;
 	}
 
 	.eyebrow,
@@ -341,17 +345,16 @@
 		display: flex;
 		align-items: stretch;
 		gap: 0.75rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: 0.75rem;
-		background: rgba(255, 255, 255, 0.04);
+		border: 1px solid var(--border-default);
+		border-radius: 0.5rem;
+		background: var(--bg-card);
 		padding: 0.75rem;
-		transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+		transition: border-color 140ms ease, background 140ms ease;
 	}
 
 	.world-item:hover {
-		border-color: var(--border-strong);
+		border-color: var(--color-accent);
 		background: var(--bg-card-hover);
-		transform: translateY(-1px);
 	}
 
 	.world-open {
@@ -384,16 +387,16 @@
 
 	.world-delete-btn {
 		align-self: center;
-		border: 1px solid rgba(231, 76, 60, 0.45);
+		border: 1px solid var(--color-danger-border);
 		border-radius: 0.4rem;
 		background: transparent;
-		color: #f1a29a;
+		color: var(--color-danger);
 		padding: 0.45rem 0.6rem;
 		cursor: pointer;
 	}
 
 	.world-delete-btn:hover {
-		background: rgba(231, 76, 60, 0.14);
+		background: var(--color-danger-bg);
 	}
 
 	@media (max-width: 640px) {

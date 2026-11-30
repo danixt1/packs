@@ -210,15 +210,19 @@
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
-        border: 3px solid var(--border-default);
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        background: var(--bg-card);
     }
     .add-button {
         align-self: flex-start;
         background-color: var(--bg-button);
         color: var(--color-text);
-        border: var(--border-subtle) 1px solid;
-        border-radius: 4px;
-        padding: 0.25rem 0.6rem;
+        border: 1px solid var(--border-default);
+        border-radius: 5px;
+        padding: 0.3rem 0.65rem;
+        font: inherit;
+        font-size: 0.85rem;
         cursor: pointer;
     }
     .add-button:hover {

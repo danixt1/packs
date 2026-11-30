@@ -269,7 +269,6 @@ p {
 		border-radius: 0.75rem;
 		background: var(--bg-panel);
 		padding: clamp(1rem, 3vw, 1.5rem);
-		box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.2);
 	}
 
 	.world-card-heading {
@@ -299,25 +298,28 @@ p {
 	.save-actions button,
 	.coming-soon button {
 		min-height: 2.4rem;
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-default);
 		border-radius: 0.45rem;
 		background: var(--bg-button);
 		color: var(--color-text);
 		padding: 0.5rem 0.8rem;
 		font: inherit;
 		cursor: pointer;
+		transition: background 140ms ease, border-color 140ms ease;
 	}
 
 	.primary-button {
-		border-color: var(--border-strong);
-		background: rgba(215, 177, 115, 0.16);
+		border-color: var(--color-accent-border);
+		background: var(--color-accent-bg);
 		color: var(--color-text-bright);
+		font-weight: 600;
 	}
 
 	.primary-button:hover,
 	.secondary-button:hover,
 	.save-actions button:hover {
 		background: var(--bg-card-hover);
+		border-color: var(--color-accent);
 	}
 
 	.save-list {
@@ -357,7 +359,7 @@ p {
 	}
 
 	.danger-button {
-		color: #f1a29a !important;
+		color: var(--color-danger) !important;
 	}
 
 	.coming-soon {

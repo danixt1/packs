@@ -40,17 +40,17 @@
         display: grid;
         place-items: center;
         padding: 1rem;
-        background: rgba(0, 0, 0, 0.88);
+        background: rgba(0, 0, 0, 0.78);
     }
     .popup {
         z-index: 100;
         padding: 0;
         box-sizing: border-box;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid var(--border-default);
         border-radius: 8px;
         background: var(--bg-panel-solid);
         color: var(--color-text);
-        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.55);
+        box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.6);
         overflow: auto;
     }
     .popup-content {
@@ -92,8 +92,11 @@
     }
     h2 {
         margin: 0;
-        padding: 1rem;
-        border-bottom: var(--border-subtle) 1px solid;
-        font-size: 18px;
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border-default);
+        background: var(--bg-card);
+        color: var(--color-text-bright);
+        font-size: 1rem;
+        font-weight: 600;
     }
 </style>

@@ -100,9 +100,8 @@
         width: 100%;
         overflow: hidden;
         border: 1px solid var(--border-default);
-        border-radius: 12px;
-        background: var(--bg-panel-solid);
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-radius: 6px;
+        background: var(--bg-input);
     }
     .column .choice{
         min-height: auto !important;
@@ -114,7 +113,7 @@
         align-items: center;
         justify-content: center;
         min-width: 0;
-        min-height: 40px;
+        min-height: 38px;
         padding: 2px 12px;
         border-left: 1px solid var(--border-default);
         background: transparent;
@@ -122,7 +121,8 @@
         cursor: pointer;
         user-select: none;
         text-align: center;
-        transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+        font-size: 0.9rem;
+        transition: background-color 0.15s ease, color 0.15s ease;
     }
     .column .choice{
         text-align: left;
@@ -140,21 +140,23 @@
     }
 
     .choice.selected {
-        background: var(--border-strong);
+        background: var(--color-accent-bg);
+        color: var(--color-text-bright);
+        font-weight: 600;
     }
     /** Adjust box-shadow radius*/
     .choice:first-child:focus-within{
-        border-radius: 12px 0px 0px 12px;
+        border-radius: 6px 0px 0px 6px;
     }
     .choice:last-child:focus-within{
-        border-radius: 0px 12px 12px 0px;
+        border-radius: 0px 6px 6px 0px;
     }
     /** Column mode*/
     .column .choice:first-child:focus-within{
-        border-radius: 12px 12px 0 0;
+        border-radius: 6px 6px 0 0;
     }
     .column .choice:last-child:focus-within{
-        border-radius: 0 0 12px 12px;
+        border-radius: 0 0 6px 6px;
     }
 
     .choice:focus-within {

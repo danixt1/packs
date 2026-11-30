@@ -600,11 +600,10 @@
     .effect-type-selector {
         margin: 0.75rem 1rem 1rem;
         padding: 1rem;
-        border: 1px solid var(--border-strong);
-        border-left: 4px solid var(--color-accent);
+        border: 1px solid var(--border-default);
+        border-left: 3px solid var(--color-accent);
         border-radius: 8px;
-        background: linear-gradient(115deg, rgba(215, 177, 115, 0.13), rgba(215, 177, 115, 0.035));
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        background: var(--bg-card);
     }
     .effect-type-selector h2 {
         margin: 0;
@@ -631,10 +630,10 @@
         justify-content: center;
         gap: 0.45rem;
         padding: 0.65rem 0.5rem;
-        border: 1px solid var(--border-strong);
+        border: 1px solid var(--border-default);
         border-radius: 6px;
         color: var(--color-text);
-        background: var(--bg-panel-solid);
+        background: var(--bg-input);
         font: inherit;
         font-size: 0.9rem;
         font-weight: 600;
@@ -645,7 +644,7 @@
     .effect-type-button.selected {
         border-color: var(--color-accent);
         color: var(--color-text-bright);
-        background: rgba(215, 177, 115, 0.12);
+        background: var(--color-accent-bg);
     }
     .effect-type-button.selected {
         box-shadow: inset 0 0 0 1px var(--color-accent);
@@ -653,19 +652,19 @@
     .effect-type-icon {
         width: 2rem;
         height: 2rem;
-        color: var(--color-accent-light);
+        color: var(--color-accent);
         flex: 0 0 auto;
     }
     .effect-type-button:focus-visible {
-        outline: 2px solid var(--color-accent-light);
+        outline: 2px solid var(--color-accent);
         outline-offset: 2px;
     }
     .effect-settings {
         margin: 0 1rem 1rem;
         padding: 0.75rem;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid var(--border-default);
         border-radius: 8px;
-        background: rgba(255, 255, 255, 0.025);
+        background: var(--bg-card);
     }
     .effect-settings-heading {
         display: flex;
@@ -683,10 +682,10 @@
     }
     .effect-settings-heading span {
         padding: 0.2rem 0.55rem;
-        border: 1px solid var(--border-strong);
+        border: 1px solid var(--color-accent-border);
         border-radius: 999px;
         color: var(--color-text-bright);
-        background: rgba(215, 177, 115, 0.08);
+        background: var(--color-accent-bg);
         font-size: 0.8rem;
         font-weight: 600;
     }
@@ -696,9 +695,9 @@
         gap: 0.5rem;
         margin: 0.75rem 0;
         padding: 0.75rem;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid var(--border-default);
         border-radius: 6px;
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--bg-panel-solid);
     }
     .conditional-list h3 {
         margin: 0;
@@ -733,9 +732,9 @@
         gap: 0.5rem;
         margin-top: 0.75rem;
         padding: 0.75rem;
-        border: 1px solid var(--border-subtle);
+        border: 1px solid var(--border-default);
         border-radius: 6px;
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--bg-panel-solid);
     }
     .event-fields-heading {
         display: flex;
