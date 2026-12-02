@@ -277,6 +277,12 @@
 {/if}
 
 <style>
+    .operand-editor {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
     .form-group {
         display: flex;
         gap: 0.5rem;

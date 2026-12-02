@@ -6,6 +6,7 @@
     import { saveWorld } from '$lib/shared/gameStorage';
     import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
     import ContextSelector from '$lib/components/editor/ContextSelector.svelte';
+    import RouteHeader from '$lib/components/RouteHeader.svelte';
     import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
     let { children } = $props();
     let editor = $state.raw(getCurrentWorldEditor(page.params.worldName));
@@ -66,16 +67,15 @@
 </script>
 <div class="flex-contents">
     <div class="editor-chrome">
-        <header class="editor-header">
-            <div>
-                <p class="eyebrow">World editor</p>
-                <h1>{page.params.worldName === 'main' ? 'Adventure World' : page.params.worldName}</h1>
-            </div>
-            <div class="header-actions">
-                <button type="button" class="main-menu-button" onclick={runInDevMode}>Run Dev</button>
-                <button type="button" class="main-menu-button" onclick={() => goto('#/')}>Main menu</button>
-            </div>
-        </header>
+        <RouteHeader
+            eyebrow="World editor"
+            title={page.params.worldName === 'main' ? 'Adventure World' : (page.params.worldName ?? '')}
+        >
+            {#snippet actions()}
+                <button type="button" onclick={runInDevMode}>Run Dev</button>
+                <button type="button" onclick={() => goto('#/')}>Main menu</button>
+            {/snippet}
+        </RouteHeader>
         <nav id="editor-navigation" class="items-bar" aria-label="World editor sections">
             {#each menus as menu (menu.name)}
                 {@const isActive = page.route.id === (menu.name ? `/editor/[worldName]/${menu.name}` : '/editor/[worldName]')}
@@ -104,53 +104,6 @@
     .editor-chrome{
         position:relative;
         background:var(--bg-panel);
-    }
-    .editor-header{
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:1rem;
-        padding:0.85rem clamp(1rem, 3vw, 2rem);
-        border-bottom:1px solid var(--border-default);
-    }
-    .editor-header h1,
-    .editor-header p{
-        margin:0;
-    }
-    .editor-header h1{
-        font-size:clamp(1rem, 2vw, 1.35rem);
-        color:var(--color-text-bright);
-    }
-    .eyebrow{
-        margin-bottom:0.25rem !important;
-        color:var(--color-accent);
-        font-size:0.72rem;
-        font-weight:800;
-        letter-spacing:0.1em;
-        text-transform:uppercase;
-    }
-    .main-menu-button{
-        min-height:2.25rem;
-        border:1px solid var(--border-default);
-        border-radius:6px;
-        background:var(--bg-button);
-        color:var(--color-text);
-        padding:0.45rem 0.8rem;
-        font:inherit;
-        font-size:0.88rem;
-        cursor:pointer;
-        transition:background 140ms ease, border-color 140ms ease;
-    }
-    .main-menu-button:hover{
-        border-color:var(--color-accent);
-        background:var(--bg-card-hover);
-        color:var(--color-text-bright);
-    }
-    .header-actions{
-        display:flex;
-        align-items:center;
-        gap:0.5rem;
-        flex-shrink:0;
     }
     .items-bar{
         display:flex;
@@ -219,9 +172,6 @@
             border-top:1px solid var(--border-subtle);
             background:var(--bg-panel-solid);
             box-shadow:0 -0.5rem 1.5rem rgba(0,0,0,0.25);
-        }
-        .editor-header h1{
-            font-size:1rem;
         }
         .item-button{
             width: 100px;

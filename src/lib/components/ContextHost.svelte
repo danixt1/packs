@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { ContextStack } from "$lib/shared/contextStack.svelte";
     import { getCurrentScrollabelWindow } from "$lib/shared/pageFocused";
-    import { onMount, tick, type Snippet } from "svelte";
+    import { tick, type Snippet } from "svelte";
 
     interface Props {
         stack: ContextStack;
@@ -19,20 +19,27 @@
         }
     }
     $effect(()=>{
-        stack.beforePush((newFrame)=>{
-            let elem = getCurrentScrollabelWindow();
+        stack.beforePush(()=>{
+            const currentFrame = stack.current;
+            const activeCapsule = viewPortElement?.querySelector('.context-frame-layer.layer-active .capsule') as HTMLElement | null;
+            const elem = activeCapsule ?? getCurrentScrollabelWindow();
             if(!elem){
                 return;
             }
-            let scrollTop = elem.scrollTop;
-            elem.scrollTop = 0;
-            newFrame.savedScrollPos = scrollTop;
+            if(currentFrame){
+                currentFrame.savedScrollPos = elem.scrollTop;
+            }
+            if(!activeCapsule){
+                elem.scrollTop = 0;
+            }
         })
-        stack.afterPop(async (oldFrame)=>{
+        stack.afterPop(async ()=>{
             await tick();
-            let ele = getCurrentScrollabelWindow()
-            if(ele){
-                ele.scrollTop = oldFrame.savedScrollPos || 0;
+            const currentFrame = stack.current;
+            const activeCapsule = viewPortElement?.querySelector('.context-frame-layer.layer-active .capsule') as HTMLElement | null;
+            const ele = activeCapsule ?? getCurrentScrollabelWindow();
+            if(ele && currentFrame){
+                ele.scrollTop = currentFrame.savedScrollPos ?? 0;
             }
         })
     })
@@ -117,6 +124,7 @@
     }
 
     .context-breadcrumbs {
+        flex-shrink: 0;
         padding: 0.35rem 0.65rem;
         background: var(--bg-card);
         border: 1px solid var(--border-subtle);

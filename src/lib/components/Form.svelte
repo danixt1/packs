@@ -24,30 +24,20 @@
 </form>
 <style>
     form {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
         min-height: 0;
     }
     .capsule{
         position: relative;
-        overflow: auto;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
     }
     @media screen and (max-width:732px), screen and (min-width:733px) and (max-height:560px){
-        form {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
-        }
-        .capsule{
-            flex: 1;
-            min-height: 0;
-        }
         .form-actions{
-            flex: none;
             padding: 0.7rem !important;
-        }
-    }
-    @media screen and (min-width:732px){
-        .capsule{
-            max-height: 70vh;
         }
     }
     button:focus-visible {
@@ -55,6 +45,7 @@
         outline-offset: 2px;
     }
     .form-actions {
+        flex-shrink: 0;
         display: flex;
         justify-content: flex-end;
         gap: 0.5rem;

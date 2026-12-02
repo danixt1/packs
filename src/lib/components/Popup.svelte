@@ -24,9 +24,9 @@
 
 {#if open}
     <div class="popup-backdrop" role="presentation" onclick={(event) => {if(isSmarthphone)return; if (event.target === event.currentTarget) dismiss(); }}>
-        <dialog open class="popup" aria-labelledby="object-editor-title" bind:this={popupPage}>
+        <dialog open class="popup" aria-labelledby="object-editor-title">
             <h2 id="object-editor-title">{title ?? 'Create Object'}</h2>
-            <div class="popup-content">
+            <div class="popup-content" bind:this={popupPage}>
                 {@render children()}
             </div>
         </dialog>
@@ -44,6 +44,8 @@
     }
     .popup {
         z-index: 100;
+        display: flex;
+        flex-direction: column;
         padding: 0;
         box-sizing: border-box;
         border: 1px solid var(--border-default);
@@ -51,37 +53,25 @@
         background: var(--bg-panel-solid);
         color: var(--color-text);
         box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.6);
-        overflow: auto;
+        overflow: hidden;
     }
     .popup-content {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
         min-height: 0;
+        overflow-y: auto;
     }
     @media screen and (max-width:732px){
         .popup{
             width: calc(99% - 2px);
             height: 100%;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .popup-content {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
         }
     }
     @media screen and (min-width:733px) and (max-height:560px){
         .popup{
             width: min(45rem, calc(100% - 2px));
             height: 90%;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-        .popup-content {
-            display: flex;
-            flex: 1;
-            flex-direction: column;
         }
     }
     @media screen and (min-width:733px) and (min-height:561px){
@@ -91,6 +81,7 @@
         }
     }
     h2 {
+        flex-shrink: 0;
         margin: 0;
         padding: 0.85rem 1rem;
         border-bottom: 1px solid var(--border-default);

@@ -127,6 +127,20 @@ Input components generate a stable `data-testid` automatically from their requir
 
 For example, an input declared as `<InputText id="name" ... />` can be selected with `getByTestId('input-name')`. The same convention applies to `InputTextArea`, `InputNumber`, `InputSelect`, `InputChoice`, `InputSwitch`, and the `InputCard` group.
 
+## Route headers
+
+- [`RouteHeader.svelte`](../src/lib/components/RouteHeader.svelte) is the shared top bar for routes with a title and actions, such as the play route and the world editor layout.
+- `eyebrow` is an optional small label shown on the same line as `title`. The title is truncated with an ellipsis when space is short.
+- `actions` is an optional snippet rendered on the right. Buttons that are direct children of the snippet use the compact header button style. Nested elements, such as dropdown menus, keep their own styles.
+
+```svelte
+<RouteHeader eyebrow="World editor" title={worldName}>
+    {#snippet actions()}
+        <button type="button" onclick={() => goto('#/')}>Main menu</button>
+    {/snippet}
+</RouteHeader>
+```
+
 ## Editor Components
 
 Editor Components are complexy objects who generally generate some structure declared in declarative.d.ts the editor route have the object to create/modify and view generated worlds.

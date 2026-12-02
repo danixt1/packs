@@ -22,6 +22,7 @@
     import Popup from '$lib/components/Popup.svelte';
     import ObjectTable from '$lib/components/ObjectTable.svelte';
     import ButtonPopUp from '$lib/components/editor/ButtonPopUp.svelte';
+    import RouteHeader from '$lib/components/RouteHeader.svelte';
 
 	type GameStatus = 'loading' | 'ready' | 'error';
 
@@ -295,55 +296,52 @@
 	</main>
 {:else if engine && view && save}
 	<main class="game-page">
-		<header class="game-header">
-			<div>
-				<p class="eyebrow">{world?.name}</p>
-				<h1>{save.name}</h1>
-			</div>
-			{#if params.has('dev-world')}
-				<button type="button" class="menu-button" onclick={()=>{goto(`#/editor/${params.get('dev-world')}`)}}>Back To Editor</button>
-			{/if}
-			<button
-				type="button"
-				class="menu-button"
-				aria-expanded={showGameMenu}
-				aria-controls="game-menu"
-				onclick={toggleGameMenu}
-			>
-				Menu
-			</button>
-			{#if showGameMenu}
-				<nav id="game-menu" class="game-menu" aria-label="Game menu">
-					<button type="button" onclick={() => (showSaveMenu = !showSaveMenu)}>Save <span aria-hidden="true">›</span></button>
-					{#if showSaveMenu}
-						<div class="submenu" aria-label="Save options">
-							{#if !params.has('dev-world')}
-								<button type="button" onclick={saveGame}>Save current</button>
-							{/if}
-							<button type="button" onclick={saveAs}>Save as new file</button>
-						</div>
-					{/if}
-					<button type="button" onclick={() => (showLoadMenu = !showLoadMenu)}>Load <span aria-hidden="true">›</span></button>
-					{#if showLoadMenu}
-						<div class="submenu save-selector" aria-label="Available saves">
-							{#each saveSlots as saveSlot (saveSlot.slotId)}
-								<button type="button" class:active-save={saveSlot.slotId === save.slotId} onclick={() => loadSelectedSave(saveSlot.slotId)}>
-									<strong>{saveSlot.name}</strong>
-									<small>{new Date(saveSlot.updatedAt).toLocaleString()}</small>
-								</button>
-							{/each}
-						</div>
-					{/if}
-					<button type="button" onclick={exportCurrentSave}>Export JSON save</button>
-					<button type="button" onclick={openImportPicker}>Import JSON save</button>
-					<button type="button" onclick={returnToMenu}>Save and main menu</button>
-					{#if params.has('debug','true')}
-						<button type="button" onclick={()=>{showDebugPopup = true}}>debug</button>
-					{/if}
-					<button type="button" onclick={leaveWithoutSaving}>Leave without saving</button>
-				</nav>
-			{/if}
-		</header>
+		<RouteHeader eyebrow={world?.name} title={save.name}>
+			{#snippet actions()}
+				{#if params.has('dev-world')}
+					<button type="button" onclick={()=>{goto(`#/editor/${params.get('dev-world')}`)}}>Back To Editor</button>
+				{/if}
+				<button
+					type="button"
+					aria-expanded={showGameMenu}
+					aria-controls="game-menu"
+					onclick={toggleGameMenu}
+				>
+					Menu
+				</button>
+				{#if showGameMenu}
+					<nav id="game-menu" class="game-menu" aria-label="Game menu">
+						<button type="button" onclick={() => (showSaveMenu = !showSaveMenu)}>Save <span aria-hidden="true">›</span></button>
+						{#if showSaveMenu}
+							<div class="submenu" aria-label="Save options">
+								{#if !params.has('dev-world')}
+									<button type="button" onclick={saveGame}>Save current</button>
+								{/if}
+								<button type="button" onclick={saveAs}>Save as new file</button>
+							</div>
+						{/if}
+						<button type="button" onclick={() => (showLoadMenu = !showLoadMenu)}>Load <span aria-hidden="true">›</span></button>
+						{#if showLoadMenu}
+							<div class="submenu save-selector" aria-label="Available saves">
+								{#each saveSlots as saveSlot (saveSlot.slotId)}
+									<button type="button" class:active-save={saveSlot.slotId === save?.slotId} onclick={() => loadSelectedSave(saveSlot.slotId)}>
+										<strong>{saveSlot.name}</strong>
+										<small>{new Date(saveSlot.updatedAt).toLocaleString()}</small>
+									</button>
+								{/each}
+							</div>
+						{/if}
+						<button type="button" onclick={exportCurrentSave}>Export JSON save</button>
+						<button type="button" onclick={openImportPicker}>Import JSON save</button>
+						<button type="button" onclick={returnToMenu}>Save and main menu</button>
+						{#if params.has('debug','true')}
+							<button type="button" onclick={()=>{showDebugPopup = true}}>debug</button>
+						{/if}
+						<button type="button" onclick={leaveWithoutSaving}>Leave without saving</button>
+					</nav>
+				{/if}
+			{/snippet}
+		</RouteHeader>
 		<input
 			class="hidden-file-input"
 			bind:this={importInput}
@@ -462,7 +460,6 @@
 	}
 
 	.error-card button,
-	.menu-button,
 	.game-menu button {
 		border: 1px solid var(--border-subtle);
 		border-radius: 0.45rem;
@@ -474,7 +471,6 @@
 	}
 
 	.error-card button:hover,
-	.menu-button:hover,
 	.game-menu button:hover {
 		border-color: var(--border-strong);
 		background: var(--bg-card-hover);
@@ -486,16 +482,6 @@
 		flex-direction: column;
 		max-height: 100%;
 		min-width: 100%;
-	}
-
-	.game-header {
-		position: relative;
-		z-index: 20;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.7rem clamp(1rem, 2vw, 2rem) 0;
 	}
 
 	.eyebrow {
@@ -510,10 +496,6 @@
 	h1 {
 		margin: 0;
 		font-size: clamp(1.1rem, 2.4vw, 1.5rem);
-	}
-
-	.menu-button {
-		min-width: 5rem;
 	}
 
 	.game-menu {
@@ -669,11 +651,5 @@
 
 	.validation-issues code {
 		color: var(--color-accent-dim);
-	}
-
-	@media (max-width: 780px) {
-		.game-header {
-			padding-top: 0.75rem;
-		}
 	}
 </style>
