@@ -67,7 +67,7 @@
             meta: { getterContext: getterContext?.get() }
         });
 
-        if (result) {
+        if (result !== null && result !== undefined) {
             data[name] = result;
         }
     }

@@ -8,6 +8,8 @@
     import ObjectTable from "../ObjectTable.svelte";
     import {type CharacterAutonomyGoal, type CharacterAutonomyRule } from "$lib/types/data/declarative";
     import CopyPasteData from "./CopyPasteData.svelte";
+    import GetterContextProvider from "../GetterContextProvider.svelte";
+    import { getGetterContext } from "$lib/shared/getterCtx";
 
     interface ActionInfo {
         name: string;
@@ -29,6 +31,7 @@
         actions
     }: Props = $props();
     
+    const getterContext = getGetterContext();
     let memory = $state<Record<string,any>[]>([]);
     function mainSubmit(){
         value.mode = 'rule-based';
@@ -52,7 +55,7 @@
             title:'Create new Rule',
             data:{type:'idle-rule',when:[]},
             render:AutonomyAction,
-            meta:{mode:'create'}
+            meta:{mode:'create', getterContext: getterContext?.get()}
         })
         if(result){
             value.rules.push($state.snapshot(result));
@@ -67,7 +70,7 @@
             title:'Editing rule '+item.name,
             data:$state.snapshot(item),
             render:AutonomyAction,
-            meta:{mode:'edit',index}
+            meta:{mode:'edit',index, getterContext: getterContext?.get()}
         })
         if(result){
             value.rules[index] = $state.snapshot(result);
@@ -80,7 +83,7 @@
         const result = await stack.push({
             title:'Creating Goal',
             data:{when:[],stayActiveIf:[]},
-            meta:{mode:'create'},
+            meta:{mode:'create', getterContext: getterContext?.get()},
             render:AutonomyGoal
         })
         if(result){
@@ -95,7 +98,7 @@
         const result = await stack.push({
             title:'Editing goal '+item.name,
             data:$state.snapshot(item),
-            meta:{mode:'edit',index},
+            meta:{mode:'edit',index, getterContext: getterContext?.get()},
             render:AutonomyGoal
         });
         if(result){
@@ -104,6 +107,7 @@
     }
 </script>
 {#snippet AutonomyGoal(frame:ContextFrame)}
+    <GetterContextProvider value={frame.meta?.getterContext ?? getterContext?.get()}>
     <Form onSubmit={()=>submitGoal(frame)} onCancel={()=>frame.cancel()}>
         <div class="form-group">
             <InputText id='autonomy-goal-name' label='Name:' bind:value={frame.draft.name} autocomplete='off' />
@@ -115,8 +119,10 @@
             <ListConditions {stack} bind:values={frame.draft.stayActiveIf} />
         </div>
     </Form>
+    </GetterContextProvider>
 {/snippet}
 {#snippet AutonomyAction(frame:ContextFrame)}
+    <GetterContextProvider value={frame.meta?.getterContext ?? getterContext?.get()}>
     <Form onSubmit={()=>submitAction(frame)} onCancel={()=>frame.cancel()}>
         <div class="form-group">
             <InputSelect id='autonomy-rule-type' label='Type:' bind:selected={frame.draft.type} items={[
@@ -151,6 +157,7 @@
             {/if}
         </div>
     </Form>
+    </GetterContextProvider>
 {/snippet}
 
 <Form onSubmit={()=>mainSubmit()} onCancel={()=>{onCancel?.();}}>
