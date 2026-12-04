@@ -9,6 +9,16 @@
 	}
 	let {view = $bindable(),callEngine,showMobileActions = $bindable()}:Props = $props();
 	let showTopMenu = $state(false);
+	let dialogLog = $state<HTMLElement | null>(null);
+
+	// Runs after the DOM is updated. On mobile the dialog panel is hidden while the actions are shown,
+	// so it is re-run when `showMobileActions` changes to bring the log to the latest entry.
+	$effect(() => {
+		void view.log;
+		void showMobileActions;
+		if (!dialogLog) return;
+		dialogLog.scrollTop = dialogLog.scrollHeight;
+	});
 
 	function chooseDialogue(choiceId: string) {
 		callEngine((e)=>e.dispatch({type:'choose-dialogue',choiceId}));
@@ -16,16 +26,6 @@
 	function executeAction(action:ActionOption){
 		showMobileActions = false
 		callEngine((e)=>e.dispatch({type:'start-action',actionOptionId:action.id}))
-	}
-
-	function GoToFinal(element: HTMLElement,_?: any) {
-		function updateScroll() {
-			element.scrollTop = element.scrollHeight;
-		}
-		updateScroll();
-		return {
-			update: updateScroll
-		};
 	}
 </script>
 
@@ -46,7 +46,7 @@
 			<p>{view.currentPlace.description}</p>
 		</div>
 
-		<div class="dialog-log" use:GoToFinal={view.log}>
+		<div class="dialog-log" bind:this={dialogLog}>
 			
 			{#each view.log as entry}
 				<article class="dialog-entry">
