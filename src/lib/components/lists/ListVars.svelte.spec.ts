@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ListVars from './ListVars.svelte';
-import { createContextStack } from '$lib/shared/contextStack.svelte';
-import { WorldEditor } from '$lib/shared/worldEditor';
+import { createContextStack } from '#lib/shared/contextStack.svelte.js';
+import { WorldEditor } from '#lib/shared/worldEditor.js';
 
 test('ListVars with ContextStack: creates a new variable into values array', async () => {
     const stack = createContextStack();

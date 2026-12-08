@@ -22,7 +22,7 @@ import type {
 } from './types';
 import { runAutonomy } from './autonomy';
 import { resolveGetter } from './getters';
-import type { BaseVariableDisplay, Character, PlaceToShowInUI, VariableDeclarator, World } from '$lib/types/data/declarative';
+import type { BaseVariableDisplay, Character, PlaceToShowInUI, VariableDeclarator, World } from '#lib/types/data/declarative.d.ts';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const isGetter = (value: unknown): value is { type: 'getter'; in: string; variable: string; fallback?: string | number | boolean } =>

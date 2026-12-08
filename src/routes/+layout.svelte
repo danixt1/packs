@@ -1,7 +1,7 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
-    import { type NotifyData, notificationsCallbacks } from '$lib/notify';
-    import Notification from '$lib/components/Notification.svelte';
+	import favicon from '#lib/assets/favicon.svg';
+    import { type NotifyData, notificationsCallbacks } from '#lib/notify.js';
+    import Notification from '#lib/components/Notification.svelte';
 
 	let { children } = $props();
 	let notifications = $state<NotifyData[]>([]);

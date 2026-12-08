@@ -1,6 +1,6 @@
 <script lang="ts">
-    import InputMultipleItems, { type ItemSelection } from '$lib/components/inputs/InputMultipleItems.svelte';
-    import type { ContextEditing } from '$lib/types/data/editor';
+    import InputMultipleItems, { type ItemSelection } from '#lib/components/inputs/InputMultipleItems.svelte';
+    import type { ContextEditing } from '#lib/types/data/editor.d.ts';
 
     interface Props {
         id: string;

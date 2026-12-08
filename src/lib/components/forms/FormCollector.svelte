@@ -1,13 +1,13 @@
 <script lang="ts">
-    import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
-    import { showError } from "$lib/notify";
-    import type { CollectorToGet } from "$lib/types/data/declarative";
+    import type { ContextFrame, ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { showError } from "#lib/notify.js";
+    import type { CollectorToGet } from "#lib/types/data/declarative.d.ts";
     import Form from "../Form.svelte";
     import { InputSelect, InputText } from "../inputs";
     import FormGetter from "./FormGetter.svelte";
     import ListConditions from "../lists/ListConditions.svelte";
-    import { validateConditionalList, type ConditionToken } from "$lib/shared/conditionalList";
-    import { getGetterContext, type GetterContextOptions } from "$lib/shared/getterCtx";
+    import { validateConditionalList, type ConditionToken } from "#lib/shared/conditionalList.js";
+    import { getGetterContext, type GetterContextOptions } from "#lib/shared/getterCtx.js";
     import GetterContextProvider from "../GetterContextProvider.svelte";
 
     type CollectorKind = 'character'|'place'| 'item' | 'self' | 'connectedPlaces';

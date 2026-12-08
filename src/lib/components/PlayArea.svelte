@@ -1,5 +1,5 @@
 <script lang="ts">
-    import {type ActionOption, type Engine, type GameView } from '$lib/engine';
+    import {type ActionOption, type Engine, type GameView } from '#lib/engine/index.js';
     import ActionPanel from './ActionPanel.svelte';
 	
 	interface Props{

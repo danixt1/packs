@@ -9,9 +9,9 @@ import InputTextArea from './InputTextArea.svelte';
 import InputMultipleItems from './InputMultipleItems.svelte';
 import InputVariable from './InputVariable.svelte';
 import InputVariableStackHarness from './__tests__/InputVariableStackHarness.svelte';
-import { createContextStack } from '$lib/shared/contextStack.svelte';
-import { WorldEditor } from '$lib/shared/worldEditor';
-import { notifyWorldEditorVariablesChanged } from '$lib/shared/worldEditorVariableEvents';
+import { createContextStack } from '#lib/shared/contextStack.svelte.js';
+import { WorldEditor } from '#lib/shared/worldEditor.js';
+import { notifyWorldEditorVariablesChanged } from '#lib/shared/worldEditorVariableEvents.js';
 
 test('uses the input id to generate a test id and wraps its label', async () => {
     const screen = await render(InputText, {

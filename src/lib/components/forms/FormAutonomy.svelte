@@ -1,15 +1,15 @@
 <script lang="ts">
-    import { showError } from "$lib/notify";
-    import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
+    import { showError } from "#lib/notify.js";
+    import type { ContextFrame, ContextStack } from "#lib/shared/contextStack.svelte.js";
     import ListConditions from "../lists/ListConditions.svelte";
-    import {InputNumber,InputSelect,InputSwitch,InputText,InputTextArea} from "$lib/components/inputs"
+    import {InputNumber,InputSelect,InputSwitch,InputText,InputTextArea} from "#lib/components/inputs/index.js"
     import Form from "../Form.svelte";
     import ListVars from "../lists/ListVars.svelte";
     import ObjectTable from "../ObjectTable.svelte";
-    import {type CharacterAutonomyGoal, type CharacterAutonomyRule } from "$lib/types/data/declarative";
+    import type { CharacterAutonomyGoal, CharacterAutonomyRule } from "#lib/types/data/declarative.d.ts";
     import CopyPasteData from "./CopyPasteData.svelte";
     import GetterContextProvider from "../GetterContextProvider.svelte";
-    import { getGetterContext } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "#lib/shared/getterCtx.js";
 
     interface ActionInfo {
         name: string;

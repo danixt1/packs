@@ -1,4 +1,4 @@
-import type { ActionDeclaration, CollectorToGet, ConditionalList, EffectFomAction, EffectInterrupt } from '$lib/types/data/declarative';
+import type { ActionDeclaration, CollectorToGet, ConditionalList, EffectFomAction, EffectInterrupt } from '#lib/types/data/declarative.d.ts';
 import { validateConditionalList, type ConditionToken } from './conditionalList';
 
 export interface ActionValidationContext {

@@ -1,27 +1,27 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
-    import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
+    import { getCurrentWorldEditor } from "#lib/shared/worldEditor.js";
+    import { listenForWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
     import { page } from '$app/state';
-    import { showError, showSucess } from "$lib/notify";
-    import type { Character } from "$lib/types/data/declarative";
+    import { showError, showSucess } from "#lib/notify.js";
+    import type { Character } from "#lib/types/data/declarative.d.ts";
 
     //Components
-    import { InputText, InputCard } from "$lib/components/inputs";
-    import ObjectTable from "$lib/components/ObjectTable.svelte";
-    import BaseInput from "$lib/components/inputs/BaseInput.svelte";
-    import EditorWrapper from "$lib/components/EditorWrapper.svelte";
-    import ButtonEditorCreate from "$lib/components/editor/ButtonEditorCreate.svelte";
-    import Form from "$lib/components/Form.svelte";
-    import Popup from "$lib/components/Popup.svelte";
-    import ListVars from "$lib/components/lists/ListVars.svelte";
-    import InputSwitch from "$lib/components/inputs/InputSwitch.svelte";
-    import FormAutonomy from "$lib/components/forms/FormAutonomy.svelte";
-    import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import GetterContextProvider from "$lib/components/GetterContextProvider.svelte";
-    import { createContextStack } from "$lib/shared/contextStack.svelte";
-    import type { GetterContextOptions } from "$lib/shared/getterCtx";
+    import { InputText, InputCard } from "#lib/components/inputs/index.js";
+    import ObjectTable from "#lib/components/ObjectTable.svelte";
+    import BaseInput from "#lib/components/inputs/BaseInput.svelte";
+    import EditorWrapper from "#lib/components/EditorWrapper.svelte";
+    import ButtonEditorCreate from "#lib/components/editor/ButtonEditorCreate.svelte";
+    import Form from "#lib/components/Form.svelte";
+    import Popup from "#lib/components/Popup.svelte";
+    import ListVars from "#lib/components/lists/ListVars.svelte";
+    import InputSwitch from "#lib/components/inputs/InputSwitch.svelte";
+    import FormAutonomy from "#lib/components/forms/FormAutonomy.svelte";
+    import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import GetterContextProvider from "#lib/components/GetterContextProvider.svelte";
+    import { createContextStack } from "#lib/shared/contextStack.svelte.js";
+    import type { GetterContextOptions } from "#lib/shared/getterCtx.js";
 
     type CharacterFormData = Character & {
         oid?: string;

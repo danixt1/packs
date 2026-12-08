@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { showError, showSucess } from "$lib/notify";
+    import { showError, showSucess } from "#lib/notify.js";
 
     interface Props{
         onCopy():Record<string,any> | Record<string,any>[]

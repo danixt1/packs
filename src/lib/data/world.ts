@@ -1,4 +1,4 @@
-import type { World } from "$lib/types/data/declarative";
+import type { World } from "#lib/types/data/declarative.d.ts";
 
 export const world: World = {
     name:'Adventure World',

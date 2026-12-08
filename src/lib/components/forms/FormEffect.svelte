@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { showError } from "$lib/notify";
-    import type { EffectFomAction } from "$lib/types/data/declarative";
-    import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
+    import { showError } from "#lib/notify.js";
+    import type { EffectFomAction } from "#lib/types/data/declarative.d.ts";
+    import type { ContextFrame, ContextStack } from "#lib/shared/contextStack.svelte.js";
     import Form from "../Form.svelte";
     import FormGetter from "./FormGetter.svelte";
     import FormRandomValue from "./FormRandomValue.svelte";
@@ -9,8 +9,8 @@
     import ListConditions from "../lists/ListConditions.svelte";
     import ListEffects from "../lists/ListEffects.svelte";
     import { InputNumber, InputSelect, InputSwitch, InputText } from "../inputs";
-    import { validateConditionalList, type ConditionToken } from "$lib/shared/conditionalList";
-    import { getGetterContext } from "$lib/shared/getterCtx";
+    import { validateConditionalList, type ConditionToken } from "#lib/shared/conditionalList.js";
+    import { getGetterContext } from "#lib/shared/getterCtx.js";
     import GetterContextProvider from "../GetterContextProvider.svelte";
     import CopyPasteData from "./CopyPasteData.svelte";
     import InputChoice from "../inputs/InputChoice.svelte";

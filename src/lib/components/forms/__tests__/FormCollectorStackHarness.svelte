@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import { createContextStack } from '$lib/shared/contextStack.svelte';
-    import type { CollectorToGet } from '$lib/types/data/declarative';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import { createContextStack } from '#lib/shared/contextStack.svelte.js';
+    import type { CollectorToGet } from '#lib/types/data/declarative.d.ts';
     import FormCollector from '../FormCollector.svelte';
 
     const stack = createContextStack();

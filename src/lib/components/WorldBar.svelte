@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { GameView } from "$lib/engine";
+    import type { GameView } from "#lib/engine/index.js";
 
 	interface WorldBarProps{
 		showMobileActions:boolean

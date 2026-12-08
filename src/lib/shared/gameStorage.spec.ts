@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { createRuntimeState } from '$lib/engine';
-import { world } from '$lib/data/world';
+import { createRuntimeState } from '#lib/engine/index.js';
+import { world } from '#lib/data/world.js';
 import {
 	compareWorldVersions,
 	createSave,

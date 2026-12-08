@@ -1,22 +1,22 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
-    import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
+    import { getCurrentWorldEditor } from "#lib/shared/worldEditor.js";
+    import { listenForWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
     import { page } from '$app/state';
-    import type { Place } from "$lib/types/data/declarative";
+    import type { Place } from "#lib/types/data/declarative.d.ts";
 
-    import { InputText, InputTextArea, InputCard } from "$lib/components/inputs";
-    import EditorWrapper from "$lib/components/EditorWrapper.svelte";
-    import ButtonEditorCreate from "$lib/components/editor/ButtonEditorCreate.svelte";
-    import ObjectTable from "$lib/components/ObjectTable.svelte";
-    import { showError, showSucess } from "$lib/notify";
+    import { InputText, InputTextArea, InputCard } from "#lib/components/inputs/index.js";
+    import EditorWrapper from "#lib/components/EditorWrapper.svelte";
+    import ButtonEditorCreate from "#lib/components/editor/ButtonEditorCreate.svelte";
+    import ObjectTable from "#lib/components/ObjectTable.svelte";
+    import { showError, showSucess } from "#lib/notify.js";
 
-    import Popup from "$lib/components/Popup.svelte";
-    import Form from "$lib/components/Form.svelte";
-    import ListVars from "$lib/components/lists/ListVars.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import { createContextStack, type ContextFrame } from "$lib/shared/contextStack.svelte";
-    import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
+    import Popup from "#lib/components/Popup.svelte";
+    import Form from "#lib/components/Form.svelte";
+    import ListVars from "#lib/components/lists/ListVars.svelte";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import { createContextStack, type ContextFrame } from "#lib/shared/contextStack.svelte.js";
+    import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
 
     type PlaceFormData = Place & {
         oid?: string;

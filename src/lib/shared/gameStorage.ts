@@ -1,6 +1,6 @@
-import { world as bundledWorld } from '$lib/data/world';
-import type { RuntimeState } from '$lib/engine/types';
-import type { World } from '$lib/types/data/declarative';
+import { world as bundledWorld } from '#lib/data/world.js';
+import type { RuntimeState } from '#lib/engine/types.js';
+import type { World } from '#lib/types/data/declarative.d.ts';
 
 export const MAIN_WORLD_ID = 'main';
 export const WORLD_INDEX_KEY = 'game-worlds';

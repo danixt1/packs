@@ -1,8 +1,8 @@
 <script lang="ts">
-    import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
-    import { getGetterContext, type GetterContextOptions } from "$lib/shared/getterCtx";
+    import type { ContextFrame, ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { getGetterContext, type GetterContextOptions } from "#lib/shared/getterCtx.js";
     import GetterContextProvider from "../GetterContextProvider.svelte";
-    import type { EffectFomAction, VariableModify } from "$lib/types/data/declarative";
+    import type { EffectFomAction, VariableModify } from "#lib/types/data/declarative.d.ts";
     import CopyPasteData from "../forms/CopyPasteData.svelte";
     import FormEffect from "../forms/FormEffect.svelte";
     import OrderedList from "./OrderedList.svelte";

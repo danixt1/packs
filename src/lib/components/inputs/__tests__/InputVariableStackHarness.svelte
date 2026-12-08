@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import { createContextStack, type ContextStack } from '$lib/shared/contextStack.svelte';
-    import type { WorldEditor, VariableCreationTargetKind } from '$lib/shared/worldEditor';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import { createContextStack, type ContextStack } from '#lib/shared/contextStack.svelte.js';
+    import type { WorldEditor, VariableCreationTargetKind } from '#lib/shared/worldEditor.js';
     import InputVariable from '../InputVariable.svelte';
 
     interface Props {

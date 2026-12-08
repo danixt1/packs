@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import type { World } from '$lib/types/data/declarative';
+	import type { World } from '#lib/types/data/declarative.d.ts';
 	import {
 		createWorldId,
 		deleteWorld,
 		listWorlds,
 		saveWorld,
 		type StoredWorldMetadata
-	} from '$lib/shared/gameStorage';
+	} from '#lib/shared/gameStorage.js';
 
 	let availableWorlds = $state<StoredWorldMetadata[]>(listWorlds());
 	let isCreateFormOpen = $state(false);

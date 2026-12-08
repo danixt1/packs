@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ContextMembershipInput from './ContextMembershipInput.svelte';
-import type { ContextEditing } from '$lib/types/data/editor';
+import type { ContextEditing } from '#lib/types/data/editor.d.ts';
 
 const contexts: ContextEditing[] = [
     { name: 'world', title: 'World', description: '', parent: null, varsAllowed: [], objectsInCtx: {} },

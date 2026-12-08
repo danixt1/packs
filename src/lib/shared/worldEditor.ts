@@ -1,6 +1,6 @@
-import type { ActionDeclaration, Character, Collector, ConditionalList, ConditionExists, ConditionIsValid, ConditionRelational, DialogueTree, Display, EffectFomAction, EffectInterrupt, Item, Place, ProcedureDeclaration, TextTemplate, VariableDeclarator, VariableModify, VariableToGet, World } from "$lib/types/data/declarative";
+import type { ActionDeclaration, Character, Collector, ConditionalList, ConditionExists, ConditionIsValid, ConditionRelational, DialogueTree, Display, EffectFomAction, EffectInterrupt, Item, Place, ProcedureDeclaration, TextTemplate, VariableDeclarator, VariableModify, VariableToGet, World } from "#lib/types/data/declarative.d.ts";
 import { loadWorld as loadStoredWorld } from './gameStorage';
-import type { ContextEditing, Editor, LabelInfo } from "$lib/types/data/editor";
+import type { ContextEditing, Editor, LabelInfo } from "#lib/types/data/editor.d.ts";
 import { notifyWorldEditorVariablesChanged } from './worldEditorVariableEvents';
 let currentEditor:null|WorldEditor = null;
 

@@ -1,19 +1,19 @@
 <script lang='ts'>
     import { onMount } from 'svelte';
     import { goto } from "$app/navigation";
-    import { getCurrentWorldEditor, replaceCurrentWorldEditor } from "$lib/shared/worldEditor";
+    import { getCurrentWorldEditor, replaceCurrentWorldEditor } from "#lib/shared/worldEditor.js";
     import { page } from '$app/state';
-    import { parseWorldExport, saveWorld, serializeWorldExport, slugify } from '$lib/shared/gameStorage';
-    import { showError, showSucess } from '$lib/notify';
-    import {InputTextArea, InputText} from "$lib/components/inputs";
-    import { createContextStack, type ContextFrame } from "$lib/shared/contextStack.svelte";
-    import { listenForWorldEditorContextsChanged, notifyWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
-    import Form from "$lib/components/Form.svelte";
-    import InputSelect from "$lib/components/inputs/InputSelect.svelte";
-    import Popup from "$lib/components/Popup.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import ObjectTable from "$lib/components/ObjectTable.svelte";
-    import ListVars from "$lib/components/lists/ListVars.svelte";
+    import { parseWorldExport, saveWorld, serializeWorldExport, slugify } from '#lib/shared/gameStorage.js';
+    import { showError, showSucess } from '#lib/notify.js';
+    import {InputTextArea, InputText} from "#lib/components/inputs/index.js";
+    import { createContextStack, type ContextFrame } from "#lib/shared/contextStack.svelte.js";
+    import { listenForWorldEditorContextsChanged, notifyWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
+    import Form from "#lib/components/Form.svelte";
+    import InputSelect from "#lib/components/inputs/InputSelect.svelte";
+    import Popup from "#lib/components/Popup.svelte";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import ObjectTable from "#lib/components/ObjectTable.svelte";
+    import ListVars from "#lib/components/lists/ListVars.svelte";
     import { untrack } from "svelte";
 
     let selectedWorld = $state(getCurrentWorldEditor(page.params.worldName));

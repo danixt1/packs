@@ -1,7 +1,7 @@
-import { showError } from "$lib/notify";
-import type { GetterContextReference } from "$lib/shared/getterCtx";
-import type { ContextStack } from "$lib/shared/contextStack.svelte";
-import type { VariableCreationTargetKind } from "$lib/shared/worldEditor";
+import { showError } from "#lib/notify.js";
+import type { GetterContextReference } from "#lib/shared/getterCtx.js";
+import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
+import type { VariableCreationTargetKind } from "#lib/shared/worldEditor.js";
 import { untrack } from "svelte";
 
 export interface GetterDeclarator {

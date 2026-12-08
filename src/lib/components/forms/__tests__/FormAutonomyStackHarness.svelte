@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
-    import type { GetterContextOptions } from '$lib/shared/getterCtx';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import { createContextStack, type ContextFrame } from '#lib/shared/contextStack.svelte.js';
+    import type { GetterContextOptions } from '#lib/shared/getterCtx.js';
     import GetterContextProvider from '../../GetterContextProvider.svelte';
     import FormAutonomy from '../FormAutonomy.svelte';
 

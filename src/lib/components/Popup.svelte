@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { setCurrentWindowToScroll } from "$lib/shared/pageFocused";
+    import { setCurrentWindowToScroll } from "#lib/shared/pageFocused.js";
     import type { Snippet } from "svelte";
 
     interface Props{

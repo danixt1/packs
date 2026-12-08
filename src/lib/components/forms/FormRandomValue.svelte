@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { showError } from "$lib/notify";
+    import { showError } from "#lib/notify.js";
     import Form from "../Form.svelte";
     import InputNumber from "../inputs/InputNumber.svelte";
     import InputSelect from "../inputs/InputSelect.svelte";

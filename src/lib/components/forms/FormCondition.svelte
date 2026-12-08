@@ -1,13 +1,13 @@
 <script lang="ts">
-    import type { ContextStack } from "$lib/shared/contextStack.svelte";
-    import { InputSelect, InputText } from "$lib/components/inputs";
-    import { showError } from "$lib/notify";
-    import type { ConditionalList } from "$lib/types/data/declarative";
-    import { describeOperand } from "$lib/shared/conditionalList";
+    import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { InputSelect, InputText } from "#lib/components/inputs/index.js";
+    import { showError } from "#lib/notify.js";
+    import type { ConditionalList } from "#lib/types/data/declarative.d.ts";
+    import { describeOperand } from "#lib/shared/conditionalList.js";
     import Form from "../Form.svelte";
     import FormGetter from "./FormGetter.svelte";
     import FormValue from "./FormValue.svelte";
-    import { getGetterContext } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "#lib/shared/getterCtx.js";
     import GetterContextProvider from "../GetterContextProvider.svelte";
     import InputChoice from "../inputs/InputChoice.svelte";
 

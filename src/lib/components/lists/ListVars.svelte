@@ -1,13 +1,13 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import type { ContextStack } from "$lib/shared/contextStack.svelte";
-    import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
-    import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
-    import type { VariableDeclarator } from "$lib/types/data/declarative";
+    import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { getCurrentWorldEditor } from "#lib/shared/worldEditor.js";
+    import { listenForWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
+    import type { VariableDeclarator } from "#lib/types/data/declarative.d.ts";
     import CopyPasteData from "../forms/CopyPasteData.svelte";
     import FormVar from "../forms/FormVar.svelte";
     import ObjectTable from "../ObjectTable.svelte";
-    import type { WorldEditor } from "$lib/shared/worldEditor";
+    import type { WorldEditor } from "#lib/shared/worldEditor.js";
 
     type VariableListValue = Record<string, any> & { name: string };
 

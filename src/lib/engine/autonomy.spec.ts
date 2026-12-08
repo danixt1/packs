@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildActionOptions, createRuntimeState, evaluateAutonomyDecision, evaluateConditions } from '$lib/engine';
-import { runAutonomy } from '$lib/engine/autonomy';
-import type { ActionOption, RuntimeState } from '$lib/engine';
-import type { World } from '$lib/types/data/declarative';
+import { buildActionOptions, createRuntimeState, evaluateAutonomyDecision, evaluateConditions } from '#lib/engine/index.js';
+import { runAutonomy } from '#lib/engine/autonomy.js';
+import type { ActionOption, RuntimeState } from '#lib/engine/index.js';
+import type { World } from '#lib/types/data/declarative.d.ts';
 
 function autonomyTestWorld():World {
 	return {

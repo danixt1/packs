@@ -3,11 +3,11 @@ import { render } from 'vitest-browser-svelte';
 import FormEffect from './FormEffect.svelte';
 import FormEffectStackHarness from './__tests__/FormEffectStackHarness.svelte';
 import FormGetterDomIdsHarness from './__tests__/FormGetterDomIdsHarness.svelte';
-import type { EffectFomAction } from '$lib/types/data/declarative';
-import { createContextStack } from '$lib/shared/contextStack.svelte';
+import type { EffectFomAction } from '#lib/types/data/declarative.d.ts';
+import { createContextStack } from '#lib/shared/contextStack.svelte.js';
 import { fillGetter } from './__tests__/testUtils';
-import { WorldEditor } from '$lib/shared/worldEditor';
-import type { World } from '$lib/types/data/declarative';
+import { WorldEditor } from '#lib/shared/worldEditor.js';
+import type { World } from '#lib/types/data/declarative.d.ts';
 
 const setterEffect: EffectFomAction = {
     type: 'setter',

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import MainGame from '$lib/components/MainGame.svelte';
-	import { createGameEngine, createRuntimeState, type Engine, type GameView, type WorldValidationResult } from '$lib/engine';
-	import type { RuntimeState } from '$lib/engine/types';
+	import MainGame from '#lib/components/MainGame.svelte';
+	import { createGameEngine, createRuntimeState, type Engine, type GameView, type WorldValidationResult } from '#lib/engine/index.js';
+	import type { RuntimeState } from '#lib/engine/types.js';
 	import {
 		compareWorldVersions,
 		createSave,
@@ -16,13 +16,13 @@
 		updateSave,
 		type StoredSave,
 		type WorldLoadResult,
-	} from '$lib/shared/gameStorage';
-	import { showError, showInfo, showSucess } from '$lib/notify';
-	import type { World } from '$lib/types/data/declarative';
-    import Popup from '$lib/components/Popup.svelte';
-    import ObjectTable from '$lib/components/ObjectTable.svelte';
-    import ButtonPopUp from '$lib/components/editor/ButtonPopUp.svelte';
-    import RouteHeader from '$lib/components/RouteHeader.svelte';
+	} from '#lib/shared/gameStorage.js';
+	import { showError, showInfo, showSucess } from '#lib/notify.js';
+	import type { World } from '#lib/types/data/declarative.d.ts';
+    import Popup from '#lib/components/Popup.svelte';
+    import ObjectTable from '#lib/components/ObjectTable.svelte';
+    import ButtonPopUp from '#lib/components/editor/ButtonPopUp.svelte';
+    import RouteHeader from '#lib/components/RouteHeader.svelte';
 
 	type GameStatus = 'loading' | 'ready' | 'error';
 

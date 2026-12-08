@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { createContextStack } from '$lib/shared/contextStack.svelte';
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import type { ContextFrame } from '$lib/shared/contextStack.svelte';
+    import { createContextStack } from '#lib/shared/contextStack.svelte.js';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import type { ContextFrame } from '#lib/shared/contextStack.svelte.js';
     import FormGetter from '../FormGetter.svelte';
 
     const stack = createContextStack();

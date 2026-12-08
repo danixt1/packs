@@ -1,4 +1,4 @@
-import type { ConditionalList, ConditionExists, ConditionIsValid, ConditionRelational } from '$lib/types/data/declarative';
+import type { ConditionalList, ConditionExists, ConditionIsValid, ConditionRelational } from '#lib/types/data/declarative.d.ts';
 
 /**
  * Infix tokens accepted by the condition evaluator.

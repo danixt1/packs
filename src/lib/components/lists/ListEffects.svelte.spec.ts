@@ -1,8 +1,8 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { createContextStack } from "$lib/shared/contextStack.svelte";
+import { createContextStack } from "#lib/shared/contextStack.svelte.js";
 import ListEffects from './ListEffects.svelte';
-import type { EffectFomAction } from '$lib/types/data/declarative';
+import type { EffectFomAction } from '#lib/types/data/declarative.d.ts';
 
 let generalStack = createContextStack();
 

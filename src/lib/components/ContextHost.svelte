@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { ContextStack } from "$lib/shared/contextStack.svelte";
-    import { getCurrentScrollabelWindow } from "$lib/shared/pageFocused";
+    import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { getCurrentScrollabelWindow } from "#lib/shared/pageFocused.js";
     import { tick, type Snippet } from "svelte";
 
     interface Props {

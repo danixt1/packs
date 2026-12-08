@@ -28,7 +28,7 @@ All reusable input components are located in `src/lib/components/inputs`.
 The folder's `index.ts` file re-exports the components, so they can be imported together:
 
 ```ts
-import { InputCard, InputChoice, InputNumber, InputSelect, InputSwitch, InputText, InputTextArea } from "$lib/components/inputs";
+import { InputCard, InputChoice, InputNumber, InputSelect, InputSwitch, InputText, InputTextArea } from "#lib/components/inputs/index.js";
 ```
 
 All input components support the optional `wrapDiv` prop. When it is `true`, the component is wrapped in a `<div class="form-group">`, which applies the standard spacing. Set it to `false` when the component is already inside a `.form-group` or requires a custom layout.

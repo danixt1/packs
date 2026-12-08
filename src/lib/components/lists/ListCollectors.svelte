@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { ContextStack } from "$lib/shared/contextStack.svelte";
-    import type { CollectorToGet } from "$lib/types/data/declarative";
+    import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
+    import type { CollectorToGet } from "#lib/types/data/declarative.d.ts";
     import FormCollector from "../forms/FormCollector.svelte";
     import OrderedList from "./OrderedList.svelte";
 

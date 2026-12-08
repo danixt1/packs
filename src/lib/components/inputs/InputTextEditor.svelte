@@ -6,7 +6,7 @@ import { Decoration, EditorView, MatchDecorator, ViewPlugin, keymap, type Decora
 	import { autocompletion, type CompletionContext } from '@codemirror/autocomplete';
 	import { linter, type Diagnostic } from '@codemirror/lint';
 	import BaseInput from './BaseInput.svelte';
-	import type { WorldEditor } from '$lib/shared/worldEditor';
+	import type { WorldEditor } from '#lib/shared/worldEditor.js';
 
 	type Mode = 'display' | 'template';
 	interface Props {

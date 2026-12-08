@@ -1,21 +1,21 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
-    import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
+    import { getCurrentWorldEditor } from "#lib/shared/worldEditor.js";
+    import { listenForWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
     import { page } from '$app/state';
 
-    import ObjectTable from "$lib/components/ObjectTable.svelte";
-    import type { Item } from "$lib/types/data/declarative";
-    import { showError, showSucess } from "$lib/notify";
-    import EditorWrapper from "$lib/components/EditorWrapper.svelte";
-    import ButtonEditorCreate from "$lib/components/editor/ButtonEditorCreate.svelte";
-    import { InputText, InputTextArea } from "$lib/components/inputs";
-    import Form from "$lib/components/Form.svelte";
-    import Popup from "$lib/components/Popup.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import { createContextStack } from "$lib/shared/contextStack.svelte";
-    import ListVars from "$lib/components/lists/ListVars.svelte";
-    import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
+    import ObjectTable from "#lib/components/ObjectTable.svelte";
+    import type { Item } from "#lib/types/data/declarative.d.ts";
+    import { showError, showSucess } from "#lib/notify.js";
+    import EditorWrapper from "#lib/components/EditorWrapper.svelte";
+    import ButtonEditorCreate from "#lib/components/editor/ButtonEditorCreate.svelte";
+    import { InputText, InputTextArea } from "#lib/components/inputs/index.js";
+    import Form from "#lib/components/Form.svelte";
+    import Popup from "#lib/components/Popup.svelte";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import { createContextStack } from "#lib/shared/contextStack.svelte.js";
+    import ListVars from "#lib/components/lists/ListVars.svelte";
+    import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
 
     type ItemFormData = Item & {
         oid?: string;

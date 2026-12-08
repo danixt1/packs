@@ -1,25 +1,25 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { getCurrentWorldEditor } from "$lib/shared/worldEditor";
-    import { listenForWorldEditorContextsChanged } from "$lib/shared/worldEditorContextEvents";
+    import { getCurrentWorldEditor } from "#lib/shared/worldEditor.js";
+    import { listenForWorldEditorContextsChanged } from "#lib/shared/worldEditorContextEvents.js";
     import { page } from '$app/state';
-    import type { DialogueChoice, DialogueMatch, DialogueNode, DialogueTree } from "$lib/types/data/declarative";
+    import type { DialogueChoice, DialogueMatch, DialogueNode, DialogueTree } from "#lib/types/data/declarative.d.ts";
 
-    import { InputCard, InputNumber, InputSelect, InputSwitch, InputText, InputTextArea } from "$lib/components/inputs";
-    import EditorWrapper from "$lib/components/EditorWrapper.svelte";
-    import Form from "$lib/components/Form.svelte";
-    import Popup from "$lib/components/Popup.svelte";
-    import ButtonEditorCreate from "$lib/components/editor/ButtonEditorCreate.svelte";
-    import ObjectTable from "$lib/components/ObjectTable.svelte";
-    import ListConditions from "$lib/components/lists/ListConditions.svelte";
-    import ListEffects from "$lib/components/lists/ListEffects.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import GetterContextProvider from "$lib/components/GetterContextProvider.svelte";
-    import { createContextStack } from "$lib/shared/contextStack.svelte";
-    import { showError, showSucess } from "$lib/notify";
-    import ButtonPopUp from "$lib/components/editor/ButtonPopUp.svelte";
-    import ContextMembershipInput from "$lib/components/editor/ContextMembershipInput.svelte";
-    import type { GetterContextOptions } from "$lib/shared/getterCtx";
+    import { InputCard, InputNumber, InputSelect, InputSwitch, InputText, InputTextArea } from "#lib/components/inputs/index.js";
+    import EditorWrapper from "#lib/components/EditorWrapper.svelte";
+    import Form from "#lib/components/Form.svelte";
+    import Popup from "#lib/components/Popup.svelte";
+    import ButtonEditorCreate from "#lib/components/editor/ButtonEditorCreate.svelte";
+    import ObjectTable from "#lib/components/ObjectTable.svelte";
+    import ListConditions from "#lib/components/lists/ListConditions.svelte";
+    import ListEffects from "#lib/components/lists/ListEffects.svelte";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import GetterContextProvider from "#lib/components/GetterContextProvider.svelte";
+    import { createContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { showError, showSucess } from "#lib/notify.js";
+    import ButtonPopUp from "#lib/components/editor/ButtonPopUp.svelte";
+    import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
+    import type { GetterContextOptions } from "#lib/shared/getterCtx.js";
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let dialogues = $state(editor.getDialogues());

@@ -1,4 +1,4 @@
-import type { GettersType } from "$lib/types/data/getters";
+import type { GettersType } from "#lib/types/data/getters.d.ts";
 import type { targetsWithVar, WorldEditor } from "./worldEditor";
 import { getContext, hasContext, setContext } from "svelte";
 

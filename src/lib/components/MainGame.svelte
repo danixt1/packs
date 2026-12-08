@@ -1,7 +1,7 @@
 <script lang="ts">
-	import PlayArea from '$lib/components/PlayArea.svelte';
-	import WorldBar from '$lib/components/WorldBar.svelte';
-	import type { Engine, GameView } from '$lib/engine';
+	import PlayArea from '#lib/components/PlayArea.svelte';
+	import WorldBar from '#lib/components/WorldBar.svelte';
+	import type { Engine, GameView } from '#lib/engine/index.js';
 
 	interface Props {
 		view: GameView;

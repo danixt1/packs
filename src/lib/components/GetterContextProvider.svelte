@@ -4,7 +4,7 @@
         createGetterContextReference,
         provideGetterContext,
         type GetterContextOptions
-    } from '$lib/shared/getterCtx';
+    } from '#lib/shared/getterCtx.js';
 
     interface Props {
         value: GetterContextOptions | undefined;

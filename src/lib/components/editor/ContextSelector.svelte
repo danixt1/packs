@@ -1,9 +1,9 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import InputMultipleItems, { type ItemSelection } from '$lib/components/inputs/InputMultipleItems.svelte';
-    import type { WorldEditor } from '$lib/shared/worldEditor';
-    import type { ContextEditing } from '$lib/types/data/editor';
-    import { listenForWorldEditorContextsChanged, notifyWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
+    import InputMultipleItems, { type ItemSelection } from '#lib/components/inputs/InputMultipleItems.svelte';
+    import type { WorldEditor } from '#lib/shared/worldEditor.js';
+    import type { ContextEditing } from '#lib/types/data/editor.d.ts';
+    import { listenForWorldEditorContextsChanged, notifyWorldEditorContextsChanged } from '#lib/shared/worldEditorContextEvents.js';
 
     interface Props {
         editor: WorldEditor;

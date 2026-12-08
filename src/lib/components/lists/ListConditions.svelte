@@ -1,13 +1,13 @@
 <script lang="ts">
-    import type { ContextFrame, ContextStack } from "$lib/shared/contextStack.svelte";
+    import type { ContextFrame, ContextStack } from "#lib/shared/contextStack.svelte.js";
     import FormCondition from "../forms/FormCondition.svelte";
     import OrderedList from "./OrderedList.svelte";
     import {
         describeToken,
         isConditionObject,
         type ConditionToken
-    } from "$lib/shared/conditionalList";
-    import { getGetterContext } from "$lib/shared/getterCtx";
+    } from "#lib/shared/conditionalList.js";
+    import { getGetterContext } from "#lib/shared/getterCtx.js";
     import GetterContextProvider from "../GetterContextProvider.svelte";
     import CopyPasteData from "../forms/CopyPasteData.svelte";
 

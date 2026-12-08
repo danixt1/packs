@@ -1,7 +1,7 @@
 import { expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import ListConditions from './ListConditions.svelte';
-import type { ConditionRelational } from '$lib/types/data/declarative';
+import type { ConditionRelational } from '#lib/types/data/declarative.d.ts';
 
 const condition = (value: string): ConditionRelational => ({
     type: 'condition-relational',

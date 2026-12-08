@@ -1,10 +1,10 @@
 <script lang="ts">
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
-    import type { EffectFomAction } from '$lib/types/data/declarative';
-    import type { GetterContextOptions } from '$lib/shared/getterCtx';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import { createContextStack, type ContextFrame } from '#lib/shared/contextStack.svelte.js';
+    import type { EffectFomAction } from '#lib/types/data/declarative.d.ts';
+    import type { GetterContextOptions } from '#lib/shared/getterCtx.js';
     import GetterContextProvider from '../../GetterContextProvider.svelte';
-    import type { WorldEditor } from '$lib/shared/worldEditor';
+    import type { WorldEditor } from '#lib/shared/worldEditor.js';
     import FormEffect from '../FormEffect.svelte';
 
     interface Props {

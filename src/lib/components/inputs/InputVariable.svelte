@@ -1,11 +1,11 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import type { ContextStack } from '$lib/shared/contextStack.svelte';
-    import { showError, showInfo, showSucess } from '$lib/notify';
-    import type { VariableDeclarator } from '$lib/types/data/declarative';
-    import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
-    import { listenForWorldEditorVariablesChanged } from '$lib/shared/worldEditorVariableEvents';
-    import type { WorldEditor, VariableCreationTarget, VariableCreationTargetKind } from '$lib/shared/worldEditor';
+    import type { ContextStack } from '#lib/shared/contextStack.svelte.js';
+    import { showError, showInfo, showSucess } from '#lib/notify.js';
+    import type { VariableDeclarator } from '#lib/types/data/declarative.d.ts';
+    import { listenForWorldEditorContextsChanged } from '#lib/shared/worldEditorContextEvents.js';
+    import { listenForWorldEditorVariablesChanged } from '#lib/shared/worldEditorVariableEvents.js';
+    import type { WorldEditor, VariableCreationTarget, VariableCreationTargetKind } from '#lib/shared/worldEditor.js';
     import Form from '../Form.svelte';
     import FormVar from '../forms/FormVar.svelte';
     import InputMultipleItems, { type ItemSelection } from './InputMultipleItems.svelte';

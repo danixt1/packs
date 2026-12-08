@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { NotifyData } from '$lib/notify';
+    import type { NotifyData } from '#lib/notify.js';
 
     let { data, onClose, index = 0 }: { data: NotifyData; onClose: () => void; index?: number } = $props();
 

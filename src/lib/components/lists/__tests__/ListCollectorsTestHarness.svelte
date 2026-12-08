@@ -1,8 +1,8 @@
 <script lang="ts">
     import { tick } from 'svelte';
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import type { CollectorToGet } from '$lib/types/data/declarative';
-    import { createContextStack } from '$lib/shared/contextStack.svelte';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import type { CollectorToGet } from '#lib/types/data/declarative.d.ts';
+    import { createContextStack } from '#lib/shared/contextStack.svelte.js';
     import ListCollectors from '../ListCollectors.svelte';
 
     const stack = createContextStack();

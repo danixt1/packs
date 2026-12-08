@@ -1,22 +1,22 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { page } from '$app/state';
-    import ButtonEditorCreate from '$lib/components/editor/ButtonEditorCreate.svelte';
-    import EditorWrapper from '$lib/components/EditorWrapper.svelte';
-    import Form from '$lib/components/Form.svelte';
-    import { InputCard, InputNumber, InputSelect, InputText, InputTextEditor } from '$lib/components/inputs';
-    import ListConditions from '$lib/components/lists/ListConditions.svelte';
-    import ObjectTable from '$lib/components/ObjectTable.svelte';
-    import Popup from '$lib/components/Popup.svelte';
-    import { showError, showInfo, showSucess } from '$lib/notify';
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import GetterContextProvider from '$lib/components/GetterContextProvider.svelte';
-    import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
-    import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
-    import ContextMembershipInput from '$lib/components/editor/ContextMembershipInput.svelte';
-    import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
-    import type { EventConditions, TextTemplate, TextTemplateEventRoleMatch } from '$lib/types/data/declarative';
-    import type { GetterContextOptions } from '$lib/shared/getterCtx';
+    import ButtonEditorCreate from '#lib/components/editor/ButtonEditorCreate.svelte';
+    import EditorWrapper from '#lib/components/EditorWrapper.svelte';
+    import Form from '#lib/components/Form.svelte';
+    import { InputCard, InputNumber, InputSelect, InputText, InputTextEditor } from '#lib/components/inputs/index.js';
+    import ListConditions from '#lib/components/lists/ListConditions.svelte';
+    import ObjectTable from '#lib/components/ObjectTable.svelte';
+    import Popup from '#lib/components/Popup.svelte';
+    import { showError, showInfo, showSucess } from '#lib/notify.js';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import GetterContextProvider from '#lib/components/GetterContextProvider.svelte';
+    import { createContextStack, type ContextFrame } from '#lib/shared/contextStack.svelte.js';
+    import { getCurrentWorldEditor } from '#lib/shared/worldEditor.js';
+    import ContextMembershipInput from '#lib/components/editor/ContextMembershipInput.svelte';
+    import { listenForWorldEditorContextsChanged } from '#lib/shared/worldEditorContextEvents.js';
+    import type { EventConditions, TextTemplate, TextTemplateEventRoleMatch } from '#lib/types/data/declarative.d.ts';
+    import type { GetterContextOptions } from '#lib/shared/getterCtx.js';
 
     type TemplateRole = TextTemplateEventRoleMatch & { name: string };
     type TemplateData = Partial<TextTemplate> & {

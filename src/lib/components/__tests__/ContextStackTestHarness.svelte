@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { createContextStack } from "$lib/shared/contextStack.svelte";
-    import ContextHost from "$lib/components/ContextHost.svelte";
-    import Form from "$lib/components/Form.svelte";
-    import { InputText } from "$lib/components/inputs";
-    import { showError } from "$lib/notify";
+    import { createContextStack } from "#lib/shared/contextStack.svelte.js";
+    import ContextHost from "#lib/components/ContextHost.svelte";
+    import Form from "#lib/components/Form.svelte";
+    import { InputText } from "#lib/components/inputs/index.js";
+    import { showError } from "#lib/notify.js";
 
     interface Item {
         id: string;

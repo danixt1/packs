@@ -6,9 +6,9 @@ import {
 	evaluateConditions,
 	renderEvents,
 	validateWorld
-} from '$lib/engine';
+} from '#lib/engine/index.js';
 import { resolveGetter } from './getters';
-import type { EffectFomAction, World } from '$lib/types/data/declarative';
+import type { EffectFomAction, World } from '#lib/types/data/declarative.d.ts';
 
 const byName = (worldUnderTest: any, name: string) => worldUnderTest.actions.find((action: any) => action.name === name);
 const numberVar = (vars: { name: string; value: unknown }[], name: string) => vars.find((item) => item.name === name)?.value as number;

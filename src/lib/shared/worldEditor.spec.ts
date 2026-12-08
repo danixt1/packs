@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { WorldEditor, type LabelMapper } from './worldEditor';
-import type { ActionDeclaration, EventEffect, World } from '$lib/types/data/declarative';
-import type { ContextEditing } from '$lib/types/data/editor';
+import type { ActionDeclaration, EventEffect, World } from '#lib/types/data/declarative.d.ts';
+import type { ContextEditing } from '#lib/types/data/editor.d.ts';
 function buildBlankWorld():World{
     return {
         actions:[],

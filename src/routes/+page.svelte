@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { createRuntimeState } from '$lib/engine';
-	import { compareWorldVersions, createSave, deleteSave, listSaves, listWorlds, parseSaveExport, renameSave, type StoredSaveMetadata, type StoredWorldMetadata } from '$lib/shared/gameStorage';
-	import { loadWorld } from '$lib/shared/gameStorage';
-	import { showError } from '$lib/notify';
+	import { createRuntimeState } from '#lib/engine/index.js';
+	import { compareWorldVersions, createSave, deleteSave, listSaves, listWorlds, parseSaveExport, renameSave, type StoredSaveMetadata, type StoredWorldMetadata } from '#lib/shared/gameStorage.js';
+	import { loadWorld } from '#lib/shared/gameStorage.js';
+	import { showError } from '#lib/notify.js';
 
 	let availableWorlds = $state<StoredWorldMetadata[]>(listWorlds());
 	let selectedWorldId = $state('main');

@@ -1,10 +1,10 @@
 <script lang="ts">
-    import {InputSelect, InputText} from "$lib/components/inputs";
-    import InputVariable from "$lib/components/inputs/InputVariable.svelte";
+    import {InputSelect, InputText} from "#lib/components/inputs/index.js";
+    import InputVariable from "#lib/components/inputs/InputVariable.svelte";
     import Form from "../Form.svelte";
     import CopyPasteData from "./CopyPasteData.svelte";
     import { createGetterFormLogic,type PropsFormGetter } from "./formGetterData.svelte";
-    import { getGetterContext } from "$lib/shared/getterCtx";
+    import { getGetterContext } from "#lib/shared/getterCtx.js";
 
     // `frameId` affects DOM input IDs only; it is never written into the getter value.
     let {value = $bindable(),autoAttach = $bindable(),writeFormPropsTo=$bindable(),...props}:PropsFormGetter = $props();

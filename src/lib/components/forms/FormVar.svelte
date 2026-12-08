@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { showError } from "$lib/notify";
-    import type { VariableDeclarator } from "$lib/types/data/declarative";
+    import { showError } from "#lib/notify.js";
+    import type { VariableDeclarator } from "#lib/types/data/declarative.d.ts";
     import Form from "../Form.svelte";
     import BaseInput from "../inputs/BaseInput.svelte";
     import InputNumber from "../inputs/InputNumber.svelte";
@@ -8,7 +8,7 @@
     import InputSwitch from "../inputs/InputSwitch.svelte";
     import InputText from "../inputs/InputText.svelte";
     import ContextMembershipInput from "../editor/ContextMembershipInput.svelte";
-    import type { WorldEditor } from "$lib/shared/worldEditor";
+    import type { WorldEditor } from "#lib/shared/worldEditor.js";
 
     interface Props {
         onCancel?: () => void;

@@ -2,12 +2,12 @@
     import { onMount } from 'svelte';
     import { goto } from '$app/navigation';
     import {page} from '$app/state';
-    import { showError } from '$lib/notify';
-    import { saveWorld } from '$lib/shared/gameStorage';
-    import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
-    import ContextSelector from '$lib/components/editor/ContextSelector.svelte';
-    import RouteHeader from '$lib/components/RouteHeader.svelte';
-    import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
+    import { showError } from '#lib/notify.js';
+    import { saveWorld } from '#lib/shared/gameStorage.js';
+    import { getCurrentWorldEditor } from '#lib/shared/worldEditor.js';
+    import ContextSelector from '#lib/components/editor/ContextSelector.svelte';
+    import RouteHeader from '#lib/components/RouteHeader.svelte';
+    import { listenForWorldEditorContextsChanged } from '#lib/shared/worldEditorContextEvents.js';
     let { children } = $props();
     let editor = $state.raw(getCurrentWorldEditor(page.params.worldName));
 

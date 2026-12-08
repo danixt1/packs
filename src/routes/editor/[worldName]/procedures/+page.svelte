@@ -1,21 +1,21 @@
 <script lang="ts">
     import { onMount } from 'svelte';
     import { page } from '$app/state';
-    import ButtonEditorCreate from '$lib/components/editor/ButtonEditorCreate.svelte';
-    import EditorWrapper from '$lib/components/EditorWrapper.svelte';
-    import Form from '$lib/components/Form.svelte';
-    import { InputSelect, InputText } from '$lib/components/inputs';
-    import ObjectTable from '$lib/components/ObjectTable.svelte';
-    import Popup from '$lib/components/Popup.svelte';
-    import ListEffects from '$lib/components/lists/ListEffects.svelte';
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import GetterContextProvider from '$lib/components/GetterContextProvider.svelte';
-    import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
-    import { getCurrentWorldEditor } from '$lib/shared/worldEditor';
-    import { listenForWorldEditorContextsChanged } from '$lib/shared/worldEditorContextEvents';
-    import { showError, showSucess } from '$lib/notify';
-    import type { ProcedureDeclaration } from '$lib/types/data/declarative';
-    import type { GetterContextOptions } from '$lib/shared/getterCtx';
+    import ButtonEditorCreate from '#lib/components/editor/ButtonEditorCreate.svelte';
+    import EditorWrapper from '#lib/components/EditorWrapper.svelte';
+    import Form from '#lib/components/Form.svelte';
+    import { InputSelect, InputText } from '#lib/components/inputs/index.js';
+    import ObjectTable from '#lib/components/ObjectTable.svelte';
+    import Popup from '#lib/components/Popup.svelte';
+    import ListEffects from '#lib/components/lists/ListEffects.svelte';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import GetterContextProvider from '#lib/components/GetterContextProvider.svelte';
+    import { createContextStack, type ContextFrame } from '#lib/shared/contextStack.svelte.js';
+    import { getCurrentWorldEditor } from '#lib/shared/worldEditor.js';
+    import { listenForWorldEditorContextsChanged } from '#lib/shared/worldEditorContextEvents.js';
+    import { showError, showSucess } from '#lib/notify.js';
+    import type { ProcedureDeclaration } from '#lib/types/data/declarative.d.ts';
+    import type { GetterContextOptions } from '#lib/shared/getterCtx.js';
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let procedures = $state(editor.getProcedures());

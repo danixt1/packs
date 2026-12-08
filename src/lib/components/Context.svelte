@@ -1,6 +1,6 @@
 <script lang="ts">
     import { setContext, getContext, type Snippet } from "svelte";
-    import type { ContextStack } from "$lib/shared/contextStack.svelte";
+    import type { ContextStack } from "#lib/shared/contextStack.svelte.js";
 
     const CONTEXT_STACK_KEY = Symbol('CONTEXT_STACK');
 

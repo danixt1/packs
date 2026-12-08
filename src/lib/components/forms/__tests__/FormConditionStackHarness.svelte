@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ContextHost from '$lib/components/ContextHost.svelte';
-    import { createContextStack, type ContextFrame } from '$lib/shared/contextStack.svelte';
-    import type { ConditionalList } from '$lib/types/data/declarative';
+    import ContextHost from '#lib/components/ContextHost.svelte';
+    import { createContextStack, type ContextFrame } from '#lib/shared/contextStack.svelte.js';
+    import type { ConditionalList } from '#lib/types/data/declarative.d.ts';
     import FormCondition from '../FormCondition.svelte';
 
     interface Props {
