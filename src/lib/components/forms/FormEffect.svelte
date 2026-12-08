@@ -59,6 +59,15 @@
         { title: 'Call procedure', value: 'call-procedure' }
     ];
 
+    const modeOptions = [
+        { title: 'Set', value: 'set' },
+        { title: 'Increment', value: 'increment' },
+        { title: 'Decrement', value: 'decrement' },
+        { title: 'Multiply', value: 'multiply' },
+        { title: 'Divide', value: 'divide' }
+    ];
+    const selectedMode = $derived(data.mode ?? 'set');
+
     $effect(() => {
         if (hasLoadedValue && value === lastValue) return;
         data = $state.snapshot(value ?? { type: 'event', event: '' });
@@ -475,13 +484,39 @@
             <div class="form-group">
                 <div class="zone">
                     <h3>Set the Value:</h3>
-                    <InputSelect id="effect-mode" label="Mode:" bind:selected={data.mode} items={[
-                        { title: 'Set', value: 'set' },
-                        { title: 'Increment', value: 'increment' },
-                        { title: 'Decrement', value: 'decrement' },
-                        { title: 'Multiply', value: 'multiply' },
-                        { title: 'Divide', value: 'divide' }
-                    ]} />
+                    <div class="operation-selector">
+                        <span class="operation-label" id="effect-operation-heading">Operation:</span>
+                        <div class="operation-options" role="group" aria-labelledby="effect-operation-heading">
+                            {#each modeOptions as option (option.value)}
+                                <button
+                                    type="button"
+                                    class="operation-button"
+                                    class:selected={selectedMode === option.value}
+                                    aria-pressed={selectedMode === option.value}
+                                    aria-label={option.title}
+                                    title={option.title}
+                                    data-testid={`effect-mode-${option.value}`}
+                                    onclick={() => { data.mode = option.value; }}
+                                >
+                                    <svg class="operation-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        {#if option.value === 'set'}
+                                            <path d="M8 12h16M8 20h16" />
+                                        {:else if option.value === 'increment'}
+                                            <path d="M16 6v20M6 16h20" />
+                                        {:else if option.value === 'decrement'}
+                                            <path d="M6 16h20" />
+                                        {:else if option.value === 'multiply'}
+                                            <path d="M8 8l16 16M24 8 8 24" />
+                                        {:else if option.value === 'divide'}
+                                            <path d="M6 16h20" />
+                                            <circle cx="16" cy="8" r="1.5" fill="currentColor" stroke="none" />
+                                            <circle cx="16" cy="24" r="1.5" fill="currentColor" stroke="none" />
+                                        {/if}
+                                    </svg>
+                                </button>
+                            {/each}
+                        </div>
+                    </div>
                     <InputSelect id="effect-value-kind" label="Value source:" bind:selected={data._valueKind} items={[
                         { title: 'Literal', value: 'literal' },
                         { title: 'Random', value: 'random' },
@@ -658,6 +693,54 @@
     .effect-type-button:focus-visible {
         outline: 2px solid var(--color-accent);
         outline-offset: 2px;
+    }
+    .operation-selector {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0.5rem 0;
+    }
+    .operation-label {
+        color: var(--color-text);
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+    .operation-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+        gap: 0.5rem;
+    }
+    .operation-button {
+        display: flex;
+        min-height: 3.5rem;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        border: 1px solid var(--border-default);
+        border-radius: 6px;
+        color: var(--color-text);
+        background: var(--bg-input);
+        font: inherit;
+        cursor: pointer;
+        transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+    }
+    .operation-button:hover,
+    .operation-button.selected {
+        border-color: var(--color-accent);
+        color: var(--color-text-bright);
+        background: var(--color-accent-bg);
+    }
+    .operation-button.selected {
+        box-shadow: inset 0 0 0 1px var(--color-accent);
+    }
+    .operation-button:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+    .operation-icon {
+        width: 2rem;
+        height: 2rem;
+        color: var(--color-accent);
+        flex: 0 0 auto;
     }
     .effect-settings {
         margin: 0 1rem 1rem;

@@ -215,6 +215,24 @@ test('edits a setter effect and loads its getter fields', async () => {
     expect(stack.current?.draft).toEqual(setterEffect.var);
 });
 
+test('renders setter operations as icon buttons and saves the selected operation', async () => {
+    const onAfterSubmit = vi.fn();
+    const screen = await render(FormEffect, { stack: createContextStack(), value: setterEffect, onAfterSubmit });
+
+    for (const mode of ['set', 'increment', 'decrement', 'multiply', 'divide']) {
+        await expect.element(screen.getByTestId(`effect-mode-${mode}`)).toHaveAttribute('type', 'button');
+    }
+    await expect.element(screen.getByTestId('effect-mode-increment')).toHaveAttribute('aria-pressed', 'true');
+
+    await screen.getByTestId('effect-mode-decrement').click();
+    await expect.element(screen.getByTestId('effect-mode-decrement')).toHaveAttribute('aria-pressed', 'true');
+    await expect.element(screen.getByTestId('effect-mode-increment')).toHaveAttribute('aria-pressed', 'false');
+
+    await screen.getByRole('button', { name: 'Confirm' }).click();
+    await expect.poll(() => onAfterSubmit.mock.calls.length).toBe(1);
+    expect(onAfterSubmit).toHaveBeenCalledWith({ ...setterEffect, mode: 'decrement' });
+});
+
 test('edits the literal value of a setter effect', async () => {
     const stack = createContextStack();
     const screen = await render(FormEffect, { stack, value: setterEffect });
