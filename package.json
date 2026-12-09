@@ -33,7 +33,9 @@
 		"@codemirror/autocomplete": "^6.20.4",
 		"@codemirror/lang-markdown": "^6.5.2",
 		"@codemirror/lint": "^6.9.7",
-		"codemirror": "^6.0.2"
+		"codemirror": "^6.0.2",
+		"dompurify": "^3.5.1",
+		"marked": "^18.4.1"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
