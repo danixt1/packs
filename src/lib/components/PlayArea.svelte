@@ -1,14 +1,15 @@
 <script lang="ts">
+	import DOMPurify from 'dompurify';
+	import { marked } from 'marked';
+
     import {type ActionOption, type Engine, type GameView } from '#lib/engine/index.js';
     import ActionPanel from './ActionPanel.svelte';
-	
 	interface Props{
 		view:GameView
 		callEngine:(func:(engine:Engine)=>GameView|void)=> void
 		showMobileActions:boolean
 	}
 	let {view = $bindable(),callEngine,showMobileActions = $bindable()}:Props = $props();
-	let showTopMenu = $state(false);
 	let dialogLog = $state<HTMLElement | null>(null);
 
 	// Runs after the DOM is updated. On mobile the dialog panel is hidden while the actions are shown,
@@ -26,6 +27,9 @@
 	function executeAction(action:ActionOption){
 		showMobileActions = false
 		callEngine((e)=>e.dispatch({type:'start-action',actionOptionId:action.id}))
+	}
+	function renderMarkdown(text:string){
+		return DOMPurify.sanitize(marked.parse(text,{async:false}));
 	}
 </script>
 
@@ -50,14 +54,14 @@
 			
 			{#each view.log as entry}
 				<article class="dialog-entry">
-					<p>{entry}</p>
+					<p>{@html renderMarkdown(entry)}</p>
 				</article>
 			{/each}
 
 			{#if view.activeDialogue}
 				<article class="dialog-entry dialogue-choice-panel">
 					<strong>{view.activeDialogue.speaker}</strong>
-					<p>{view.activeDialogue.text}</p>
+					<p>{@html renderMarkdown(view.activeDialogue.text)}</p>
 					<div class="dialogue-choices">
 						{#each view.activeDialogue.choices as choice}
 							<button type="button" onclick={() => chooseDialogue(choice.id)}>{choice.text}</button>

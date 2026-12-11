@@ -20,6 +20,7 @@
     import ButtonPopUp from "#lib/components/editor/ButtonPopUp.svelte";
     import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
     import type { GetterContextOptions } from "#lib/shared/getterCtx.js";
+    import InputTextEditor from '#lib/components/inputs/InputTextEditor.svelte';
 
     const editor = getCurrentWorldEditor(page.params.worldName);
     let dialogues = $state(editor.getDialogues());
@@ -241,7 +242,7 @@
     <GetterContextProvider value={getterContext}>
         <div class="form-group">
             <InputText id="node-id" label="Node Id" bind:value={frame.draft.id} required autocomplete="off" />
-            <InputTextArea id="node-text" label="Node Text" bind:value={frame.draft.text} required />
+            <InputTextEditor id="node-text" label="Node Text" bind:value={frame.draft.text} mode='display' {editor} required />
             <InputSelect id="speaker-options" label="Speaker" bind:selected={frame.draft.speaker} items={[
                 { title: 'Target Character', value: 'target' },
                 { title: 'Self Character', value: 'self' },
