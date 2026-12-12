@@ -293,6 +293,18 @@ function renderTemplateText(state: RuntimeState, template: string, context: Reso
 	}).replaceAll('\\$','$');
 }
 
+/**
+ * Resolves `display.icon`, which can be a literal string or a self getter.
+ * Empty or non-text results are treated as "no icon".
+ */
+function resolveActionIcon(state: RuntimeState, icon: unknown, context: ResolveContext): string | null {
+	if (icon === undefined || icon === null) return null;
+	const resolved = resolveGetter(state, icon, context);
+	if (!resolved.ok || typeof resolved.value !== 'string') return null;
+	const trimmed = resolved.value.trim();
+	return trimmed ? trimmed : null;
+}
+
 export function buildActionOptions(world: any, state: RuntimeState, actorId: string, audience: 'player' | 'autonomous' = 'player') {
 	const options: ActionOption[] = [];
 
@@ -324,6 +336,7 @@ export function buildActionOptions(world: any, state: RuntimeState, actorId: str
 				id: [actorId, action.name, buildMode, suffix].join(optionSeparator),
 				name: renderTemplateText(state, action.display?.name ?? action.name, context),
 				description: renderTemplateText(state, action.display?.description ?? action.description ?? '', context),
+				icon: resolveActionIcon(state, action.display?.icon, context),
 				locked: !activationPassed,
 				actionName: action.name,
 				actorId,

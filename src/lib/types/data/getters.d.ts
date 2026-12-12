@@ -5,6 +5,7 @@
  */
 export type CharacterMetadata = 'idPlace'|'isPlayer'|'isObserved'|'name'|'id';
 export type PlaceMetadata = 'name'|'description'|'id';
+export type ItemMetadata = 'name'|'description'|'id';
 export type ActionRuntimeMetadata = `hasCategory:${string}`|'actionName'|'executionTime'|'isFromPlayer';
 export type AutonomyRuntimeMetadata = 'currentGoal'|'lastActionName'|'cycle';
 export type WorldMetadata = 'time';

@@ -1,5 +1,6 @@
 import type { ActionDeclaration, CollectorToGet, ConditionalList, EffectFomAction, EffectInterrupt } from '#lib/types/data/declarative.d.ts';
 import { validateConditionalList, type ConditionToken } from './conditionalList';
+import { ACTION_ICON_PRESET_VALUES } from './actionIcons';
 
 export interface ActionValidationContext {
     existingNames?: Iterable<string>;
@@ -169,7 +170,12 @@ function validateDisplay(value: unknown): ActionValidationResult {
         return invalid('Display needs a name, description, and valid display mode');
     }
     if (value.actionLockedText !== undefined && typeof value.actionLockedText !== 'string') return invalid('Display locked text must be text');
-    if (value.icon !== undefined && typeof value.icon !== 'string') return invalid('Display icon must be text');
+    if (value.icon !== undefined && !(typeof value.icon === 'string' || isGetter(value.icon))) {
+        return invalid('Display icon must be text or a self getter');
+    }
+    if (typeof value.icon === 'string' && value.icon.startsWith('def:') && !ACTION_ICON_PRESET_VALUES.has(value.icon)) {
+        return invalid('Display icon preset does not exist');
+    }
     return valid();
 }
 

@@ -80,6 +80,8 @@ export type ActionOption = {
 	id: string;
 	name: string;
 	description?: string;
+	/** Resolved icon: `def:*` preset, image path/URL, or null when no icon is available. */
+	icon?: string | null;
 	locked: boolean;
 	actionName: string;
 	actorId: string;

@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { ActionOption } from "#lib/engine/index.js";
+    import ActionIcon from "./ActionIcon.svelte";
 
     const {action,executeAction}:{action:ActionOption,executeAction:(action:ActionOption)=>void} = $props();
 
@@ -8,15 +9,19 @@
 <button type="button" class="action-card" 
 disabled={action.locked} onclick={()=>executeAction(action)}
 aria-label="action">
-    <span>{action.name}</span>
-    <small>{action.description ?? 'No description available.'}</small>
-    <strong>{action.executionTime} min</strong>
+    <ActionIcon icon={action.icon} />
+    <span class="action-body">
+        <span class="action-title">{action.name}</span>
+        <small>{action.description ?? 'No description available.'}</small>
+        <strong>{action.executionTime} min</strong>
+    </span>
 </button>
 
 <style>
 	.action-card {
-		display: grid;
-		gap: 0.35rem;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.75rem;
 		width: 100%;
 		border: 1px solid var(--border-default);
 		border-radius: 6px;
@@ -38,7 +43,14 @@ aria-label="action">
 		cursor: not-allowed;
 	}
 
-	.action-card span {
+	.action-body {
+		display: grid;
+		gap: 0.35rem;
+		min-width: 0;
+		flex: 1 1 auto;
+	}
+
+	.action-title {
 		font-weight: 800;
 	}
 

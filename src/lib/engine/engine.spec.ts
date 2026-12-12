@@ -436,6 +436,33 @@ describe('runtime kernel', () => {
 		expect(world.characters.find((character) => character.id === 'arthur')?.vars.find((variable) => variable.name === 'health')?.value).toBe(100);
 	});
 
+	it('resolves action icons from preset, path, and self getter values', () => {
+		const world = engineTestWorld();
+		world.characters[0].vars.push({ name: 'icon', type: 'string', value: '/icons/hero.png' });
+		const move = world.actions.find((action) => action.name === 'Move')!;
+		const observe = world.actions.find((action) => action.name === 'observe')!;
+		move.display!.icon = 'def:move';
+		observe.display!.icon = { type: 'getter', in: 'self-variable', variable: 'icon' };
+		const state = createRuntimeState(world);
+
+		const options = buildActionOptions(world, state, 'arthur');
+		expect(options.find((option) => option.actionName === 'Move')?.icon).toBe('def:move');
+		expect(options.find((option) => option.actionName === 'observe')?.icon).toBe('/icons/hero.png');
+	});
+
+	it('treats missing, blank, and missing-getter icons as no icon', () => {
+		const world = engineTestWorld();
+		const move = world.actions.find((action) => action.name === 'Move')!;
+		const observe = world.actions.find((action) => action.name === 'observe')!;
+		move.display!.icon = '   ';
+		observe.display!.icon = { type: 'getter', in: 'self-variable', variable: 'missingIcon' };
+		const state = createRuntimeState(world);
+
+		const options = buildActionOptions(world, state, 'arthur');
+		expect(options.find((option) => option.actionName === 'Move')?.icon).toBeNull();
+		expect(options.find((option) => option.actionName === 'observe')?.icon).toBeNull();
+	});
+
 	it('validates duplicate action names in the unified collection', () => {
 		const world = engineTestWorld();
 		world.actions.push({ ...world.actions[0], name: world.actions[1].name });

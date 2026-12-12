@@ -51,6 +51,19 @@ describe('validateActionDraft', () => {
         }).valid).toBe(false);
     });
 
+    it.each([
+        ['preset icon', 'def:talk', true],
+        ['path icon', '/icons/sword.svg', true],
+        ['self getter icon', { type: 'getter', in: 'self-variable', variable: 'icon' }, true],
+        ['unknown preset icon', 'def:unknown', false],
+        ['non-text icon', 42, false]
+    ])('validates display icon: %s', (_, icon, expected) => {
+        expect(validateActionDraft({
+            ...validAction,
+            display: { name: 'Wait', description: 'Wait', showAs: 'optionOfActionList', icon }
+        }).valid).toBe(expected);
+    });
+
     it('rejects unsupported interruption effects', () => {
         expect(validateActionDraft({
             ...validAction,

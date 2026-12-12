@@ -257,6 +257,7 @@ type EffectFomAction = MoveEffect | EventEffect | ConditionalEffect | VariableMo
 /** Effects allowed while another action is being interrupted. */
 type EffectInterrupt = MoveEffect | EventEffect | ConditionalEffect<EffectInterrupt, ConditionalList<VariableToGet | Getters.RuntimeAction>>;
 
+type DefIcons = "def:move" | "def:talk" | "def:sleep" | "def:magnifier" | "def:medieval-attack";
 interface ActionDisplayInfo extends IdentifiedRecord{
     name: string;
     description: string;
@@ -267,7 +268,12 @@ interface ActionDisplayInfo extends IdentifiedRecord{
      */
     showAs:'optionOfObject'|'optionOfActionList';
     actionLockedText?:string;
-    icon?:string;
+    /**
+     * The icon to display for the action in the UI.
+     * 
+     * a icon can be a url starting with http:// or https://, a path starting with / or ./, a def:iconName or a getter that resolves to a string.
+     */
+    icon?:DefIcons | string | Getters.Self<Getters.ItemMetadata> | Getters.Self<Getters.CharacterMetadata> | Getters.Self<Getters.PlaceMetadata>;
 }
 /**
  * Controls how collected targets become executable action instances.

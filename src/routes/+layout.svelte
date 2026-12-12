@@ -92,6 +92,10 @@
 	:global(*::-webkit-scrollbar-thumb:hover) {
 		background: var(--color-accent);
 	}
+	:global(mark){
+		background: var(--color-accent-bg);
+		color: var(--color-accent);
+	}
 	:global(body) {
 		margin: 0;
 		min-width: 320px;

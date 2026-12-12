@@ -12,6 +12,7 @@
     import ListConditions from "#lib/components/lists/ListConditions.svelte";
     import ListEffects from "#lib/components/lists/ListEffects.svelte";
     import ContextHost from "#lib/components/ContextHost.svelte";
+    import FormIcon from "#lib/components/forms/FormIcon.svelte";
     import GetterContextProvider from "#lib/components/GetterContextProvider.svelte";
     import { createContextStack,type ContextFrame } from "#lib/shared/contextStack.svelte.js";
     import { validateActionDraft } from "#lib/shared/actionValidation.js";
@@ -31,6 +32,10 @@
 
     function createActionContext():GetterContextOptions {
         return {allowedGetters:['runtime','self','target','temp','world'],editor,allowedObjects:['action','character','character/place','item','place'],actionCategories:editor.getCategories()};
+    }
+    /** Action icons are resolved for the acting character, so only `self` getters are valid. */
+    function createIconGetterContext():GetterContextOptions {
+        return {...createActionContext(),allowedGetters:['self'],selfMetadata:'character'};
     }
     
     function setAvaliableObjectsForCtx(collectors:CollectorToGet[],ctx:GetterContextOptions){
@@ -324,7 +329,7 @@
             { title: 'Option of action list', value: 'optionOfActionList' }
         ]} />
         <InputText id="display-locked-text" label="Locked text:" bind:value={frame.draft.actionLockedText} autocomplete="off" wrapDiv />
-        <InputText id="display-icon" label="Icon:" bind:value={frame.draft.icon} autocomplete="off" wrapDiv />
+        <FormIcon id="display-icon" label="Icon:" bind:value={frame.draft.icon} {stack} getterContext={createIconGetterContext()} />
     </Form>
 {/snippet}
 
