@@ -138,7 +138,8 @@ export type DialogueView = {
 	id: string;
 	speaker: string;
 	text: string;
-	choices: { id: string; text: string }[];
+	/** `index` is the position of the choice in the node's `choices`. */
+	choices: { index: number; text: string }[];
 };
 
 export type RuntimeState = {
@@ -191,7 +192,7 @@ export type ResolvedValue = {
 
 export type GameCommand =
 	| { type: 'start-action'; actionOptionId: string }
-	| { type: 'choose-dialogue'; choiceId: string };
+	| { type: 'choose-dialogue'; choiceIndex: number };
 
 export type GameView = {
 	time: number;

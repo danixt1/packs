@@ -736,6 +736,7 @@ export function renderEvents(world: any, state: RuntimeState) {
 }
 
 export function getDialogueView(world: any, state: RuntimeState): DialogueView | undefined {
+	type ChoiceWithIndex = {choice:any,index:number};
 	const active = state.activeDialogue;
 	if (!active) return undefined;
 	const dialogue = (world.dialogues ?? []).find((candidate: any) => candidate.id === active.dialogueId);
@@ -745,18 +746,20 @@ export function getDialogueView(world: any, state: RuntimeState): DialogueView |
 	const self = state.characters.find((character) => character.id === active.selfId);
 	const speaker = node.speaker === 'self' ? self?.name : node.speaker === 'target' ? target?.name : 'Narrator';
 	const ctx = { self: active.selfId, target: { type: 'character', id: active.targetId } as RuntimeTarget }
+	// `index` is the position in `node.choices`, so hidden choices do not shift the numbers.
 	const choices = (node.choices ?? [])
-		.filter((choice: any) => evaluateConditions(state, choice.conditions ?? [], ctx))
-		.map((choice: any) => ({ id: choice.id, text: choice.text }));
+		.map((choice: any, index: number) => ({ choice, index }))
+		.filter(({ choice }: ChoiceWithIndex) => evaluateConditions(state, choice.conditions ?? [], ctx))
+		.map(({ choice, index }: ChoiceWithIndex) => ({ index, text: choice.text }));
 	return { id: active.id, speaker: speaker ?? 'Narrator', text: renderTemplateText(state,node.text,ctx), choices };
 }
 
-function chooseDialogue(world: any, state: RuntimeState, choiceId: string) {
+function chooseDialogue(world: any, state: RuntimeState, choiceIndex: number) {
 	const active = state.activeDialogue;
 	if (!active) return;
 	const dialogue = (world.dialogues ?? []).find((candidate: any) => candidate.id === active.dialogueId);
 	const node = dialogue?.nodes.find((candidate: any) => candidate.id === active.nodeId);
-	const choice = node?.choices.find((candidate: any) => candidate.id === choiceId);
+	const choice = node?.choices?.[choiceIndex];
 	if (!dialogue || !node || !choice) return;
 	const context = { self: active.selfId, target: { type: 'character', id: active.targetId } as RuntimeTarget, temp: {} };
 	if (!evaluateConditions(state, choice.conditions ?? [], context)) return;
@@ -1020,7 +1023,11 @@ export function validateWorld(world: any): WorldValidationResult {
 		const nodes = new Set((dialogue.nodes ?? []).map((node: any) => node.id));
 		if (!nodes.has(dialogue.startsAt)) addIssue('DIALOGUE_START_NODE_MISSING', 'low', `Dialogue ${dialogue.id} starts at missing node ${dialogue.startsAt}`);
 		for (const node of dialogue.nodes ?? []) {
-			for (const choice of node.choices ?? []) if (choice.nextNodeId && !nodes.has(choice.nextNodeId)) addIssue('DIALOGUE_NEXT_NODE_MISSING', 'low', `Dialogue ${dialogue.id} choice ${choice.id} links missing node ${choice.nextNodeId}`);
+			for (const [choiceIndex, choice] of (node.choices ?? []).entries()){
+				if (choice.nextNodeId && !nodes.has(choice.nextNodeId)){
+					addIssue('DIALOGUE_NEXT_NODE_MISSING', 'low', `Dialogue ${dialogue.id} node ${node.id} choice ${choiceIndex} links missing node ${choice.nextNodeId}`);
+				} 
+			}
 		}
 	}
 	for (const textTemplate of world.textTemplates ?? []) {
@@ -1057,7 +1064,7 @@ export function createGameEngine(world: any, savedState?: RuntimeState): Engine 
 				}
 			}
 			if (command.type === 'choose-dialogue') {
-				chooseDialogue(world, state, command.choiceId);
+				chooseDialogue(world, state, command.choiceIndex);
 				simulate(world, state, 0);
 			}
 			return getGameView(world, state);

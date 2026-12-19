@@ -309,7 +309,6 @@ function engineTestWorld(actionOverrides: Record<string, any> = {}):World {
 						text: 'Need help?',
 						choices: [
 							{
-								id: 'ask-for-help',
 								text: 'Help me.',
 								conditions: [{ type: 'condition-relational', left: { type: 'getter', in: 'self-variable', variable: 'health' }, operator: '<', right: 100 }],
 								effects: [
@@ -324,7 +323,7 @@ function engineTestWorld(actionOverrides: Record<string, any> = {}):World {
 						id: 'helped',
 						speaker: 'target',
 						text: 'There. That should help for now.',
-						choices: [{ id: 'thanks', text: 'Thanks.', endDialogue: true }]
+						choices: [{ text: 'Thanks.', endDialogue: true }]
 					}
 				]
 			}
@@ -649,15 +648,39 @@ describe('actions, events, dialogue, autonomy, and persistence', () => {
 		const dialogueView = engine.dispatch({ type: 'start-action', actionOptionId: talk!.id }).activeDialogue;
 
 		expect(dialogueView?.id).toContain('test-small-talk');
-		expect(dialogueView?.choices.some((choice) => choice.id === 'ask-for-help')).toBe(true);
+		expect(dialogueView?.choices).toEqual([{ index: 0, text: 'Help me.' }]);
 
-		const helped = engine.dispatch({ type: 'choose-dialogue', choiceId: 'ask-for-help' }).activeDialogue;
+		const helped = engine.dispatch({ type: 'choose-dialogue', choiceIndex: 0 }).activeDialogue;
 		const merlin = engine.getState().characters.find((character) => character.id === 'merlin')!;
 
 		expect(numberVar(arthur.vars, 'health')).toBe(100);
 		expect(numberVar(merlin.vars, 'mood')).toBe(6);
 		expect(helped?.text).toBe('There. That should help for now.');
-		expect(helped?.choices[0]?.id).toBe('thanks');
+		expect(helped?.choices).toEqual([{ index: 0, text: 'Thanks.' }]);
+	});
+
+	it('selects choices by their index in the node, even when earlier choices are hidden', () => {
+		expect.assertions(4);
+		const world = engineTestWorld();
+		world.dialogues![0].nodes[0].choices.unshift({
+			text: 'Hidden choice.',
+			conditions: [{ type: 'condition-relational', left: 0, operator: '==', right: 1 }],
+			endDialogue: true
+		});
+		const engine = createGameEngine(world);
+		const arthur = engine.getState().characters.find((character) => character.id === 'arthur')!;
+		arthur.vars.find((variable) => variable.name === 'health')!.value = 80;
+		const talk = engine.getView().availableActions.find((option) => option.actionName === 'talk' && option.targets[0]?.id === 'merlin');
+		const dialogueView = engine.dispatch({ type: 'start-action', actionOptionId: talk!.id }).activeDialogue;
+
+		expect(dialogueView?.choices).toEqual([{ index: 1, text: 'Help me.' }]);
+
+		const ignored = engine.dispatch({ type: 'choose-dialogue', choiceIndex: 0 }).activeDialogue;
+		expect(ignored?.text).toBe('Need help?');
+
+		const helped = engine.dispatch({ type: 'choose-dialogue', choiceIndex: 1 }).activeDialogue;
+		expect(helped?.text).toBe('There. That should help for now.');
+		expect(numberVar(arthur.vars, 'health')).toBe(100);
 	});
 
 	it('interrupts long movement with attack metadata and can serialize/restore state', () => {

@@ -445,8 +445,10 @@ type DialogueSpeaker =
         /** Explicit speaker id, or a getter that resolves to one. */
         id: string | VariableToGet;
     } & IdentifiedRecord);
+/**
+ * Choices have no id. The engine identifies a choice by its position in `DialogueNode.choices`.
+ */
 interface DialogueChoice extends IdentifiedRecord{
-    id: string;
     text: string;
     /**
      * Conditions decide if this choice is visible/available in the current

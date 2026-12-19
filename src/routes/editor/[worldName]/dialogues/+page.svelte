@@ -15,7 +15,7 @@
     import ListEffects from "#lib/components/lists/ListEffects.svelte";
     import ContextHost from "#lib/components/ContextHost.svelte";
     import GetterContextProvider from "#lib/components/GetterContextProvider.svelte";
-    import { createContextStack } from "#lib/shared/contextStack.svelte.js";
+    import { createContextStack,type ContextFrame } from "#lib/shared/contextStack.svelte.js";
     import { showError, showSucess } from "#lib/notify.js";
     import ButtonPopUp from "#lib/components/editor/ButtonPopUp.svelte";
     import ContextMembershipInput from "#lib/components/editor/ContextMembershipInput.svelte";
@@ -60,7 +60,9 @@
             handleSaveDialogue(result, null);
         }
     }
-
+    function accent(text:string){
+        return `<span style="color:var(--color-accent)">${text}</span>`
+    }
     async function startEdit(dialogue: Record<string, any>) {
         const originalOid = dialogue.oid as string;
         const initial = $state.snapshot(dialogue);
@@ -140,12 +142,18 @@
 
     async function openNode(parentFrame: any, node?: DialogueNode) {
         const initial = node ? $state.snapshot(node) : { id: '', text: '', speaker: 'target', onEnter: [], choices: [] };
+        const allNodeIds = new Set((parentFrame.draft.nodes ?? []).flatMap((n: DialogueNode) => (n.choices ?? []).map((c: DialogueChoice) => c.nextNodeId)).filter(Boolean));
+        if(parentFrame.draft.startsAt && !allNodeIds.has(parentFrame.draft.startsAt)){
+            allNodeIds.add(parentFrame.draft.startsAt);
+        }
+        const notCreatedNodeIds = Array.from(allNodeIds).filter((id) => !parentFrame.draft.nodes?.some((n: DialogueNode) => n.id === id));
         initial.onEnter ??= [];
         initial.choices ??= [];
 
         const updated = await stack.push<any, any>({
             title: node ? `Edit Node (${node.id})` : 'Add Node',
             data: initial,
+            meta: { notCreatedNodeIds },
             render: renderNodeForm
         });
 
@@ -176,23 +184,23 @@
     }
 
     async function openChoice(nodeFrame: any, choice?: DialogueChoice) {
-        const initial = choice ? $state.snapshot(choice) : { id: '', text: '', conditions: [], effects: [], endDialogue: false };
+        const initial = choice ? $state.snapshot(choice) : { text: '', conditions: [], effects: [], endDialogue: false };
         initial.conditions ??= [];
         initial.effects ??= [];
 
         const updated = await stack.push<any, any>({
-            title: choice ? `Edit Choice (${choice.id})` : 'Add Choice',
+            title: choice ? 'Edit Choice' : 'Add Choice',
             data: initial,
             render: renderChoiceForm
         });
 
         if (updated) {
-            if (!updated.id || !updated.text) {
-                showError('Choice id and text are required');
+            if (!updated.text) {
+                showError('Choice text is required');
                 return;
             }
             const choices = [...(nodeFrame.draft.choices ?? [])] as DialogueChoice[];
-            const index = choice ? choices.findIndex((item) => item.id === choice.id) : -1;
+            const index = choice ? choices.indexOf(choice) : -1;
             if (index >= 0) {
                 choices[index] = updated;
             } else {
@@ -211,18 +219,24 @@
 </script>
 
 {#snippet renderDialogueForm(frame: any)}
+    {const allNextnodes = $derived(new Set<string>((frame.draft.nodes ?? []).flatMap((node: DialogueNode) => (node.choices ?? []).map((choice: DialogueChoice) => choice.nextNodeId).filter(Boolean))))}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
     <GetterContextProvider value={getterContext}>
         <InputText id="dial-id" label="Id" bind:value={frame.draft.id} required wrapDiv autocomplete="off" />
         <InputText id="dial-name" label="Name" bind:value={frame.draft.name} required wrapDiv autocomplete="off" />
-        <ContextMembershipInput id="dialogue-contexts" label="Object contexts:" contexts={editor.getContexts()} appliesTo="objects" bind:value={frame.draft._contextPaths} />
+        <div class="form-group">
+            <ContextMembershipInput id="dialogue-contexts" label="Object contexts:" contexts={editor.getContexts()} appliesTo="objects" bind:value={frame.draft._contextPaths} />
+        </div>
         <InputText id="dial-intent" label="Dialogue Purpose" bind:value={frame.draft.intent} required wrapDiv autocomplete="off" />
         <InputNumber id="dial-priority" label="Priority" bind:value={frame.draft.priority} required wrapDiv />
         <InputText id="dial-start" label="Starts At" bind:value={frame.draft.startsAt} wrapDiv autocomplete="off" />
         <div class="form-group">
             <h2>Nodes</h2>
             <ObjectTable
-                items={(frame.draft.nodes ?? []).map((node: DialogueNode) => ({ Id: node.id, Text: node.text }))}
+                items={(frame.draft.nodes ?? []).map((node: any) => ({
+                     Id: node.id + (node.id === frame.draft.startsAt ? accent(' [START]') : allNextnodes.has(node.id) ? '' : accent(' [UNUSED]')), 
+                     Text: node.text.length > 35 ? `${node.text.substring(0, 35)}...` : node.text
+                     }))}
                 headers={['Id', 'Text']}
                 ref={frame.draft.nodes ?? []}
                 onEdit={(node) => openNode(frame, node as unknown as DialogueNode)}
@@ -237,11 +251,11 @@
     </Form>
 {/snippet}
 
-{#snippet renderNodeForm(frame: any)}
+{#snippet renderNodeForm(frame: ContextFrame)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
     <GetterContextProvider value={getterContext}>
         <div class="form-group">
-            <InputText id="node-id" label="Node Id" bind:value={frame.draft.id} required autocomplete="off" />
+            <InputText id="node-id" label="Node Id" bind:value={frame.draft.id} required autocomplete="off" suggestions={frame.meta?.notCreatedNodeIds}/>
             <InputTextEditor id="node-text" label="Node Text" bind:value={frame.draft.text} mode='display' {editor} required />
             <InputSelect id="speaker-options" label="Speaker" bind:selected={frame.draft.speaker} items={[
                 { title: 'Target Character', value: 'target' },
@@ -254,11 +268,11 @@
             <h2>Choices:</h2>
             {#if (frame.draft.choices || []).length > 0}
                 <ObjectTable
-                    items={(frame.draft.choices ?? []).map((e: any) => ({ Id: e.id, Text: e.text, Next: e.nextNodeId }))}
-                    headers={['Id','Text','Next']}
+                    items={(frame.draft.choices ?? []).map((e: DialogueChoice) => ({ Text: e.text.length > 35 ? `${e.text.substring(0, 35)}...` : e.text, Next: e.nextNodeId }))}
+                    headers={['Text','Next']}
                     ref={frame.draft.choices ?? []}
                     onEdit={(e) => openChoice(frame, e as unknown as DialogueChoice)}
-                    onDelete={(e) => { frame.draft.choices = frame.draft.choices.filter((n: any) => e.id !== n.id); }}
+                    onDelete={(e) => { frame.draft.choices = frame.draft.choices.filter((n: any) => n !== e); }}
                 />
             {:else}
                 <p>No Choices Added!</p>
@@ -272,7 +286,6 @@
 {#snippet renderChoiceForm(frame: any)}
     <Form onSubmit={() => frame.resolve(frame.draft)} onCancel={() => frame.cancel()}>
     <GetterContextProvider value={getterContext}>
-        <InputText id="choice-id" label="Id:" bind:value={frame.draft.id} autocomplete='off' wrapDiv />
         <InputTextArea id="choice-text" label="Text:" bind:value={frame.draft.text} wrapDiv required />
         <InputText id="choice-next-node" label="Next node:" bind:value={frame.draft.nextNodeId} autocomplete="off" wrapDiv />
         <InputSwitch id="choice-end-dialogue" label="End dialogue" bind:value={frame.draft.endDialogue} wrapDiv />
@@ -335,11 +348,13 @@
         {@const dialoguesShow = dialogues.map((dialogue) => ({
             Id: dialogue.id,
             Name: dialogue.name,
-            Nodes: dialogue.nodes.length
+            Nodes: dialogue.nodes.length,
+            Priority: dialogue.priority ?? 0,
+            Intent: dialogue.intent ?? accent('[unspecified]'),
         }))}
         <ObjectTable
             items={dialoguesShow}
-            headers={['Id', 'Name', 'Nodes']}
+            headers={['Id','Intent', 'Name', 'Nodes','Priority']}
             ref={dialogues}
             onEdit={(dialogue) => startEdit(dialogue)}
             onDelete={(dialogue) => {

@@ -21,8 +21,8 @@
 		dialogLog.scrollTop = dialogLog.scrollHeight;
 	});
 
-	function chooseDialogue(choiceId: string) {
-		callEngine((e)=>e.dispatch({type:'choose-dialogue',choiceId}));
+	function chooseDialogue(choiceIndex: number) {
+		callEngine((e)=>e.dispatch({type:'choose-dialogue',choiceIndex}));
 	}
 	function executeAction(action:ActionOption){
 		showMobileActions = false
@@ -64,7 +64,7 @@
 					<p>{@html renderMarkdown(view.activeDialogue.text)}</p>
 					<div class="dialogue-choices">
 						{#each view.activeDialogue.choices as choice}
-							<button type="button" onclick={() => chooseDialogue(choice.id)}>{choice.text}</button>
+							<button type="button" onclick={() => chooseDialogue(choice.index)}>{choice.text}</button>
 						{/each}
 					</div>
 				</article>
